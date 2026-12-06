@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мінез — жанның айнасы</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2316140f%22%2F%3E%20%3Cellipse%20cx%3D%2232%22%20cy%3D%2228%22%20rx%3D%2215%22%20ry%3D%2222%22%20fill%3D%22%232a2418%22%2F%3E%20%3Cpath%20d%3D%22M24%2026%20L33%2014%20M25.5%2034%20L37.5%2018%22%20stroke%3D%22%23f3dcb4%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22%2F%3E%20%3Cellipse%20cx%3D%2232%22%20cy%3D%2228%22%20rx%3D%2215%22%20ry%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22%23d9a55b%22%20stroke-width%3D%224%22%2F%3E%20%3Cpath%20d%3D%22M32%2050%20V56%20M24%2058%20H40%22%20stroke%3D%22%23d9a55b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fsvg%3E">
+<style>
+  :root {
+    --bg: #0f0e0c;
+    --panel: #16140f;
+    --line: #26221b;
+    --text: #ece6da;
+    --soft: #d6cfc2;
+    --muted: #8a8276;
+    --faint: #5c564d;
+    --accent: #d9a55b;
+    --accent-soft: rgba(217, 165, 91, .12);
+    --danger: #c96a5a;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    --lh: 32px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; color: var(--text);
+    background:
+      radial-gradient(900px 420px at 50% -120px, rgba(217, 165, 91, .13), transparent 70%),
+      var(--bg);
+    background-attachment: fixed;
+    font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 88px 24px 56px; }
+
+  header { text-align: center; }
+  h1 { font-family: var(--serif); font-weight: normal; font-size: 44px; margin: 0; letter-spacing: -0.5px; line-height: 1.2; }
+  h1 span { color: var(--accent); }
+  .oyu { display: block; color: #c27a3e; opacity: .9; }
+  /* Тақырып астындағы кең ою */
+  .oyu-main { display: block; width: min(440px, 90%); height: auto; margin: 24px auto 0; }
+
+  /* Бөлімдер — беттің сол жақ жоғарғы бұрышында */
+  nav { position: absolute; top: 18px; left: 22px; display: flex; gap: 4px; z-index: 10; }
+  header { margin-bottom: 36px; }
+  nav button {
+    background: none; border: 1px solid transparent; color: var(--muted); font: inherit;
+    padding: 8px 20px; border-radius: 999px; cursor: pointer; transition: .2s;
+  }
+  nav button:hover { color: var(--text); }
+  nav button.active { color: var(--accent); border-color: rgba(217, 165, 91, .35); background: var(--accent-soft); }
+  nav .home-link { font-family: var(--serif); color: var(--accent); margin-right: 10px; }
+  body.on-home nav { display: none; }
+  body.on-home .wrap { padding-top: 72px; }
+
+  /* Басты бет: үш бөлімнің карточкалары */
+  #home header { margin-bottom: 44px; }
+  .home-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .home-card {
+    position: relative; text-align: center; cursor: pointer; font: inherit; color: var(--text);
+    background: linear-gradient(180deg, #1c1913, #14120f);
+    border: 1px solid var(--line); border-radius: 18px; padding: 34px 18px 30px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .home-card:hover { transform: translateY(-4px); border-color: rgba(217, 165, 91, .45); box-shadow: 0 16px 32px rgba(0, 0, 0, .4); }
+  .home-card b { font-family: var(--serif); font-weight: normal; font-size: 26px; color: var(--accent); }
+  .home-card span { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .home-card::after { content: "→"; color: var(--faint); font-size: 16px; transition: color .2s, transform .2s; }
+  .home-card:hover::after { color: var(--accent); transform: translateX(4px); }
+  @media (max-width: 520px) { .home-cards { grid-template-columns: 1fr; } }
+
+  .tab { display: none; }
+  .tab.active { display: block; animation: fade .3s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+  .motto {
+    font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--soft);
+    text-align: center; margin: 0 0 30px;
+  }
+
+  /* ===== КҮНДЕЛІК: дәптер ===== */
+  .book { perspective: 1800px; }
+
+  /* Мұқаба */
+  .cover {
+    position: relative; width: 100%; max-width: 400px; aspect-ratio: 3 / 4; margin: 0 auto;
+    border-radius: 6px 16px 16px 6px; cursor: pointer;
+    background:
+      radial-gradient(120% 80% at 30% 20%, rgba(255, 220, 160, .08), transparent 60%),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 5px),
+      linear-gradient(135deg, #3b2a1a, #22170d);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(217, 165, 91, .15);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    transform-origin: left center; transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .cover:hover { transform: translateY(-4px) rotate(-.5deg); box-shadow: 0 30px 60px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(217, 165, 91, .25); }
+  /* түбі (корешок) */
+  .cover::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 28px; border-radius: 6px 0 0 6px;
+    background: linear-gradient(90deg, #140d07, #2a1c10 70%, rgba(0,0,0,.2));
+    border-right: 1px dashed rgba(217, 165, 91, .25);
+  }
+  /* алтын жиек */
+  .cover::after {
+    content: ""; position: absolute; inset: 22px 22px 22px 46px; border: 1px solid rgba(217, 165, 91, .4); border-radius: 4px;
+    pointer-events: none;
+  }
+  .cover .oyu { width: 130px; height: 52px; opacity: .85; margin-left: 24px; color: var(--accent); }
+  .cover h2 {
+    font-family: var(--serif); font-weight: normal; font-size: 32px; color: var(--accent);
+    margin: 0 0 0 24px; text-align: center; letter-spacing: .5px; text-shadow: 0 1px 0 rgba(0,0,0,.6);
+  }
+  .cover.opening { transition: transform .8s cubic-bezier(.6, .05, .3, 1), opacity .8s; transform: rotateY(-115deg); opacity: 0; }
+
+  /* Бет */
+  .page {
+    position: relative;
+    background: linear-gradient(180deg, #1a1813, #15130f);
+    border: 1px solid var(--line); border-radius: 6px 16px 16px 6px;
+    padding: 18px 30px 14px 76px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .35);
+    animation: fade .4s ease;
+  }
+  .page::before { content: ""; position: absolute; top: 0; bottom: 0; left: 60px; width: 1px; background: rgba(201, 106, 90, .45); }
+  .page::after {
+    content: ""; position: absolute; top: 14px; bottom: 14px; left: 14px; width: 14px;
+    background: radial-gradient(circle, #0b0a08 4px, rgba(217, 165, 91, .18) 4.5px, transparent 5.5px) 0 0 / 14px 32px repeat-y;
+  }
+  .page input, .page textarea {
+    width: 100%; background-color: transparent; border: none; color: var(--soft); padding: 0; margin: 0;
+    font-family: var(--serif); font-size: 17px; line-height: var(--lh);
+  }
+  .page input:focus, .page textarea:focus { outline: none; }
+  .page input::placeholder { color: var(--faint); font-style: italic; }
+  .page-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: var(--lh); margin-bottom: 4px; }
+  .page-head input { font-size: 21px; color: var(--text); flex: 1; min-width: 0; height: var(--lh); }
+  .page-head .pd { font-size: 13px; color: var(--accent); white-space: nowrap; }
+  textarea.lines {
+    display: block; resize: none; overflow: hidden; min-height: calc(var(--lh) * 12);
+    background-image: linear-gradient(to bottom, transparent calc(var(--lh) - 1px), rgba(217, 165, 91, .12) calc(var(--lh) - 1px));
+    background-size: 100% var(--lh); background-attachment: local;
+  }
+  .page-foot { position: relative; display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 10px; font-size: 12px; color: var(--faint); letter-spacing: 1px; }
+  .page-foot { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  /* Кітап: беттің қалыңдығы (оң және төменгі жиекте парақтар) */
+  .book { position: relative; }
+  .book .page {
+    transform-origin: left center; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    box-shadow:
+      2px 2px 0 -1px #1a1813, 2px 2px 0 0 #2b261e,
+      4px 4px 0 -1px #1a1813, 4px 4px 0 0 #2b261e,
+      6px 6px 0 -1px #1a1813, 6px 6px 0 0 #2b261e,
+      0 22px 44px rgba(0, 0, 0, .45);
+  }
+  /* парақ айналғанда түсетін көлеңке */
+  .flip-shade {
+    position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 5;
+    background: linear-gradient(to right, rgba(0, 0, 0, .55), rgba(0, 0, 0, .15) 45%, rgba(255, 230, 180, .05) 70%, rgba(0, 0, 0, 0));
+  }
+
+  /* ===== Қағидалар мен Тарих ===== */
+  .panel {
+    background: linear-gradient(180deg, #1a1712, #14120f);
+    border: 1px solid var(--line); border-radius: 18px; padding: 10px 24px 22px;
+  }
+  form.panel { display: grid; gap: 2px; margin-bottom: 18px; }
+  .row { display: flex; gap: 20px; }
+  .row > * { flex: 1; min-width: 0; }
+  .panel input, .panel textarea, .panel select {
+    width: 100%; background: none; color: var(--text); border: none;
+    border-bottom: 1px solid var(--line); padding: 12px 0; font: inherit; transition: border-color .15s;
+  }
+  .panel input[type="date"], .panel select { color-scheme: dark; flex: 0 0 150px; color: var(--muted); cursor: pointer; }
+  select option { background: var(--bg); color: var(--text); }
+  .panel textarea { min-height: 120px; resize: vertical; }
+  .panel input::placeholder, .panel textarea::placeholder { color: var(--faint); }
+  .panel input:focus, .panel textarea:focus, .panel select:focus { outline: none; border-bottom-color: var(--accent); }
+
+  .actions { display: flex; gap: 10px; justify-content: flex-end; align-items: center; margin-top: 16px; }
+  .btn {
+    background: var(--accent); color: #1a140b; border: 1px solid var(--accent); border-radius: 999px;
+    padding: 8px 24px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: .15s;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.ghost { background: none; border-color: var(--line); color: var(--muted); font-weight: normal; }
+  .btn.ghost:hover { color: var(--text); border-color: var(--muted); filter: none; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+  .chips-title { width: 100%; font-size: 12px; color: var(--faint); letter-spacing: 1px; text-transform: uppercase; }
+  .chip {
+    background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px;
+    padding: 5px 14px; font: inherit; font-size: 13px; cursor: pointer; transition: .15s;
+  }
+  .chip:hover { color: var(--accent); border-color: rgba(217, 165, 91, .45); background: var(--accent-soft); }
+  .suggest { margin: 0 0 34px; }
+  .suggest:empty { display: none; }
+
+  .list-title { display: flex; align-items: center; gap: 14px; margin: 36px 0 16px; color: var(--muted); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .list-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .entry {
+    position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 22px; margin-bottom: 12px; transition: border-color .2s, transform .2s;
+  }
+  .entry:hover { border-color: rgba(217, 165, 91, .28); transform: translateY(-1px); }
+  .meta { color: var(--muted); font-size: 13px; display: flex; gap: 10px; }
+  .entry h3 { font-family: var(--serif); font-weight: normal; font-size: 21px; margin: 2px 0 4px; }
+  .entry p { margin: 0; white-space: pre-wrap; color: var(--soft); }
+  .tools { position: absolute; top: 16px; right: 20px; display: flex; gap: 14px; opacity: 0; transition: opacity .15s; }
+  .entry:hover .tools { opacity: 1; }
+  .tools button { background: none; border: none; color: var(--muted); padding: 0; font: inherit; font-size: 13px; cursor: pointer; }
+  .tools button:hover { color: var(--text); }
+  .tools button.del:hover { color: var(--danger); }
+
+  .empty { text-align: center; padding: 34px 20px 10px; color: var(--muted); }
+  .empty .oyu { width: 90px; height: 36px; margin: 0 auto 14px; opacity: .4; }
+  .empty b { display: block; font-family: var(--serif); font-weight: normal; font-size: 20px; color: var(--soft); margin-bottom: 4px; }
+
+  /* Қағида тақырыптары — төртбұрышты карточкалар */
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+  .topic-card {
+    position: relative; aspect-ratio: 1; overflow: hidden; cursor: pointer; text-align: left;
+    font: inherit; color: var(--text);
+    background: linear-gradient(180deg, #1c1913, #14120f);
+    border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .topic-card:hover { transform: translateY(-3px); border-color: rgba(217, 165, 91, .45); box-shadow: 0 14px 28px rgba(0, 0, 0, .4); }
+  .topic-card .oyu { position: absolute; top: 16px; left: 14px; width: 56px; height: 22px; opacity: .5; }
+  .topic-card b { font-family: var(--serif); font-weight: normal; font-size: 20px; line-height: 1.25; }
+  .topic-card small { color: var(--muted); font-size: 12px; }
+  .topic-card.add { background: none; border-style: dashed; color: var(--muted); align-items: center; justify-content: center; text-align: center; }
+  .topic-card.add .plus { font-size: 36px; line-height: 1; color: var(--accent); }
+  .topic-card.add b { font-size: 16px; }
+  .topic-card.add:hover b { color: var(--accent); }
+
+  .topic-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  .topic-head .back, .topic-head .del { background: none; border: none; font: inherit; cursor: pointer; padding: 0; }
+  .topic-head .back { color: var(--muted); }
+  .topic-head .back:hover { color: var(--accent); }
+  .topic-head .del { color: var(--faint); font-size: 13px; }
+  .topic-head .del:hover { color: var(--danger); }
+  .topic-title {
+    flex: 1; min-width: 180px; background: none; border: none; border-bottom: 1px solid transparent;
+    color: var(--accent); font-family: var(--serif); font-size: 30px; padding: 2px 0; transition: border-color .15s;
+  }
+  .topic-title:hover { border-bottom-color: var(--line); }
+  .topic-title:focus { outline: none; border-bottom-color: var(--accent); }
+  @media (max-width: 520px) { .topic-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .principle .tools { grid-column: 1 / -1; } }
+
+  .principle { display: grid; grid-template-columns: 44px 1fr; }
+  .principle .num { font-family: var(--serif); font-size: 28px; color: var(--accent); line-height: 1.2; }
+  .principle p { color: var(--muted); }
+  .tag { font-size: 11px; color: var(--accent); opacity: .8; text-transform: uppercase; letter-spacing: 1.2px; }
+
+  /* Ұлт: шежіре ағашы */
+  .shezhire {
+    position: relative; padding: 28px 22px 26px; border: 1px solid var(--line); border-radius: 18px;
+    background: radial-gradient(ellipse at 50% 100%, rgba(217, 165, 91, .08), transparent 60%), var(--panel);
+  }
+  .sh-head { text-align: center; margin-bottom: 22px; }
+  .sh-head b { display: block; font-family: var(--serif); font-weight: normal; font-size: 26px; color: var(--accent); }
+  .sh-head span { font-size: 13px; color: var(--muted); }
+  .sh-tree { position: relative; }
+  .sh-tree::before {
+    content: ""; position: absolute; left: 50%; top: 22px; bottom: 34px; width: 2px; transform: translateX(-50%);
+    background: linear-gradient(var(--line), var(--accent)); opacity: .7;
+  }
+  .sh-row { position: relative; display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; margin-bottom: 6px; }
+  .sh-dot {
+    grid-column: 2; justify-self: center; width: 12px; height: 12px; transform: rotate(45deg);
+    background: var(--bg); border: 2px solid var(--faint); transition: background .2s, border-color .2s, box-shadow .2s;
+  }
+  .sh-row.known .sh-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 12px rgba(217, 165, 91, .5); }
+  .sh-node {
+    position: relative; width: 100%; max-width: 230px; padding: 9px 14px 6px;
+    border: 1px solid var(--line); border-radius: 12px; background: rgba(0, 0, 0, .18); transition: border-color .2s;
+  }
+  .sh-node:focus-within { border-color: rgba(217, 165, 91, .55); }
+  .sh-node::after { content: ""; position: absolute; top: 50%; width: 22px; height: 1px; background: var(--line); }
+  .sh-row.l .sh-node { grid-column: 1; grid-row: 1; justify-self: end; text-align: right; }
+  .sh-row.l .sh-node::after { left: 100%; }
+  .sh-row.r .sh-node { grid-column: 3; grid-row: 1; justify-self: start; }
+  .sh-row.r .sh-node::after { right: 100%; }
+  .sh-row .sh-dot { grid-row: 1; }
+  .sh-node .gen { font-family: var(--serif); color: var(--accent); font-size: 15px; }
+  .sh-node small { color: var(--faint); font-size: 12px; margin: 0 6px; }
+  .sh-node input {
+    display: block; width: 100%; background: none; border: none; color: var(--text); font: inherit; font-size: 17px;
+    font-family: var(--serif); padding: 2px 0 4px; text-align: inherit;
+  }
+  .sh-node input:focus { outline: none; }
+  .sh-node input::placeholder { color: var(--faint); font-style: italic; font-size: 15px; }
+  .sh-me {
+    position: relative; margin: 10px auto 0; width: 64px; height: 64px; border-radius: 50%;
+    display: grid; place-items: center; font-family: var(--serif); font-size: 18px; color: var(--bg);
+    background: var(--accent); box-shadow: 0 0 0 6px var(--panel), 0 0 30px rgba(217, 165, 91, .45);
+  }
+  @media (max-width: 560px) {
+    .sh-tree::before { left: 22px; }
+    .sh-row { grid-template-columns: 44px 1fr; }
+    .sh-row.l .sh-node, .sh-row.r .sh-node { grid-column: 2; justify-self: stretch; max-width: none; text-align: left; }
+    .sh-row.l .sh-node::after, .sh-row.r .sh-node::after { left: auto; right: 100%; }
+    .sh-dot { grid-column: 1 !important; }
+    .sh-me { margin-left: -10px; }
+  }
+
+  /* Ұлт: бөлімдер — кең жолдар */
+  .ult-rows { display: flex; flex-direction: column; gap: 10px; }
+  .ult-row {
+    display: flex; align-items: center; gap: 20px; width: 100%; text-align: left; cursor: pointer;
+    font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 22px 16px 24px; transition: transform .2s, border-color .2s;
+  }
+  .ult-row:hover { transform: translateX(5px); border-color: rgba(217, 165, 91, .45); }
+  .ult-row .badge {
+    flex: none; width: 38px; height: 38px; display: grid; place-items: center; transform: rotate(45deg);
+    border: 1px solid rgba(217, 165, 91, .6); border-radius: 7px; background: var(--accent-soft);
+  }
+  .ult-row .badge span { transform: rotate(-45deg); font-family: var(--serif); font-size: 18px; color: var(--accent); }
+  .ult-row .txt { flex: 1; min-width: 0; }
+  .ult-row .txt b { display: block; font-family: var(--serif); font-weight: normal; font-size: 21px; }
+  .ult-row .txt small { color: var(--muted); font-size: 13px; }
+  .ult-row .cnt { color: var(--faint); font-size: 12px; white-space: nowrap; }
+  .ult-row .arr { color: var(--faint); font-size: 20px; transition: color .2s, transform .2s; }
+  .ult-row:hover .arr { color: var(--accent); transform: translateX(3px); }
+  .ult-row.add { background: none; border-style: dashed; color: var(--muted); justify-content: center; padding: 13px; }
+  .ult-row.add:hover { color: var(--accent); transform: none; }
+
+  /* Әдеттер */
+  .today-bar { display: flex; align-items: center; gap: 16px; margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+  .today-bar b { font-family: var(--serif); font-weight: normal; font-size: 22px; color: var(--accent); }
+  .today-bar .bar { flex: 1; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .today-bar .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width .35s ease; }
+  .habits { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); padding: 8px 20px; }
+  .h-row { display: grid; grid-template-columns: 1fr repeat(7, 34px) 64px; gap: 6px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .h-row:last-child { border-bottom: none; }
+  .h-row.head { padding: 10px 0 6px; font-size: 11px; color: var(--faint); text-align: center; letter-spacing: .5px; }
+  .h-row.head .td { color: var(--accent); }
+  .h-row.head span:first-child, .h-row.head span:last-child { text-align: left; }
+  .h-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .h-name input { flex: 1; min-width: 0; background: none; border: none; color: var(--text); font: inherit; font-family: var(--serif); font-size: 18px; padding: 2px 0; }
+  .h-name input:focus { outline: none; color: var(--accent); }
+  .h-name .del { background: none; border: none; color: var(--faint); cursor: pointer; font-size: 16px; padding: 0 4px; opacity: 0; transition: opacity .15s, color .15s; }
+  .h-row:hover .del { opacity: 1; }
+  .h-name .del:hover { color: var(--danger); }
+  .cell {
+    width: 30px; height: 30px; justify-self: center; border-radius: 9px; border: 1px solid var(--line); background: rgba(0, 0, 0, .2);
+    cursor: pointer; padding: 0; display: grid; place-items: center; transition: background .15s, border-color .15s, transform .1s;
+  }
+  .cell:hover { border-color: rgba(217, 165, 91, .5); }
+  .cell:active { transform: scale(.9); }
+  .cell.today { border-color: rgba(217, 165, 91, .55); }
+  .cell.on { background: var(--accent); border-color: var(--accent); }
+  .cell.on::after { content: ""; width: 8px; height: 8px; transform: rotate(45deg); background: #1a140b; }
+  .streak { font-size: 12px; color: var(--faint); white-space: nowrap; }
+  .streak b { font-family: var(--serif); font-weight: normal; font-size: 20px; color: var(--muted); margin-right: 3px; }
+  .streak.hot b { color: var(--accent); }
+  form.h-add { display: flex; gap: 14px; align-items: center; margin-top: 18px; padding: 8px 20px; }
+  .h-add input { flex: 1; }
+  @media (max-width: 600px) {
+    .habits { padding: 6px 12px; }
+    .h-row { grid-template-columns: 1fr repeat(7, 26px) 40px; gap: 4px; }
+    .cell { width: 24px; height: 24px; border-radius: 7px; }
+    .h-name input { font-size: 16px; }
+    .streak { font-size: 0; } .streak b { font-size: 17px; }
+  }
+
+  /* Күннің мақалы */
+  .maqal { margin-top: 40px; text-align: center; cursor: pointer; padding: 6px 10px; user-select: none; }
+  .maqal .lbl { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .maqal q {
+    display: block; margin: 12px auto 10px; max-width: 520px; quotes: "«" "»";
+    font-family: var(--serif); font-size: 25px; line-height: 1.4; color: var(--soft); transition: opacity .25s;
+  }
+  .maqal .oyu { width: 70px; height: 28px; color: var(--accent); opacity: .45; }
+  .maqal .nx { display: block; font-size: 12px; color: var(--faint); opacity: 0; transition: opacity .2s; }
+  .maqal:hover .nx { opacity: 1; }
+
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 4px; top: 14px; bottom: 14px; width: 1px; background: linear-gradient(var(--accent), var(--line) 30%, var(--line)); opacity: .6; }
+  .event::before {
+    content: ""; position: absolute; left: -29px; top: 24px; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--kind, var(--accent)); box-shadow: 0 0 0 4px var(--bg), 0 0 12px var(--kind, var(--accent));
+  }
+  .year { font-family: var(--serif); font-size: 24px; color: var(--accent); margin: 26px 0 10px -28px; padding: 2px 0; background: var(--bg); position: relative; }
+  .year:first-child { margin-top: 0; }
+  .timeline .empty { margin-left: -28px; }
+  .timeline:has(.empty)::before { display: none; }
+
+  footer { margin-top: 72px; text-align: center; }
+  footer .oyu { width: 90px; height: 36px; margin: 0 auto 16px; opacity: .45; }
+  footer .links { display: flex; gap: 20px; justify-content: center; }
+  footer button, footer label { background: none; border: none; color: var(--faint); font: inherit; font-size: 13px; cursor: pointer; padding: 0; }
+  footer button:hover, footer label:hover { color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .wrap { padding-top: 80px; }
+    h1 { font-size: 30px; }
+    .motto { font-size: 19px; }
+    .row { flex-wrap: wrap; }
+    .tools { opacity: 1; position: static; margin-bottom: 6px; }
+    .page { padding-left: 62px; padding-right: 18px; }
+    .page::before { left: 48px; }
+    .page::after { left: 10px; }
+    .cover h2 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<!-- Қошқар мүйіз ою-өрнегі -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="oyu" viewBox="0 0 500 200">
+    <g fill="currentColor">
+      <!-- екі төрт қырлы жұлдыз -->
+      <path d="M250 6 Q255 33 280 38 Q255 43 250 70 Q245 43 220 38 Q245 33 250 6 Z"/>
+      <path d="M250 130 Q255 157 280 162 Q255 167 250 194 Q245 167 220 162 Q245 157 250 130 Z"/>
+      <g id="oyu-half">
+        <!-- мүйіз ширатылымы -->
+        <path fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round"
+              d="M250 112 C238 72 214 44 180 44 C140 44 118 74 128 104 C138 134 182 138 196 112 C206 92 192 76 174 84"/>
+        <circle cx="176" cy="86" r="9"/>
+        <!-- сүйір ұшы -->
+        <path d="M132 70 C98 73 52 82 6 90 C52 94 98 100 134 104 Z"/>
+        <!-- кішкентай ілмек -->
+        <path fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"
+              d="M124 76 C104 72 94 56 104 46 C111 39 121 45 116 53"/>
+      </g>
+      <use href="#oyu-half" transform="translate(500 0) scale(-1 1)"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <!-- Бөлім беттеріндегі мәзір (басты бетте көрінбейді) -->
+  <nav>
+    <button data-tab="home" class="home-link">← Мінез</button>
+    <button data-tab="diary">Күнделік</button>
+    <button data-tab="principles">Қағидалар</button>
+    <button data-tab="ult">Ұлт</button>
+    <button data-tab="habits">Әдеттер</button>
+  </nav>
+
+  <!-- БАСТЫ БЕТ -->
+  <section class="tab active" id="home">
+    <header>
+      <h1>Мінез — <span>жанның айнасы</span></h1>
+      <img class="oyu-main" src="oyu.png" alt="">
+    </header>
+    <div class="home-cards">
+      <button class="home-card" data-go="diary">
+        <b>Күнделік</b>
+        <span>Өзін-өзі таныған — өмірді таниды</span>
+      </button>
+      <button class="home-card" data-go="principles">
+        <b>Қағидалар</b>
+        <span>Ұстанымы жоқ жігіт — бағыты жоқ кеме</span>
+      </button>
+      <button class="home-card" data-go="ult">
+        <b>Ұлт</b>
+        <span>Жеті атасын білмеген — жетесіз</span>
+      </button>
+      <button class="home-card" data-go="habits">
+        <b>Әдеттер</b>
+        <span>Әдет — екінші табиғат</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- КҮНДЕЛІК -->
+  <section class="tab" id="diary">
+    <p class="motto">Өзін-өзі таныған — өмірді таниды</p>
+    <div class="book">
+      <div class="cover" id="cover" role="button" tabindex="0" title="Ашу">
+        <svg class="oyu"><use href="#oyu"/></svg>
+        <h2>Менің күнделігім</h2>
+        <svg class="oyu"><use href="#oyu"/></svg>
+      </div>
+      <div class="page" id="d-page" hidden>
+        <div class="page-head">
+          <input id="d-title" placeholder="Тақырып">
+          <span class="pd" id="d-date"></span>
+        </div>
+        <textarea id="d-text" class="lines"></textarea>
+        <div class="page-foot">
+          <span id="d-num"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ҚАҒИДАЛАР -->
+  <section class="tab" id="principles">
+    <p class="motto">Ұстанымы жоқ жігіт — бағыты жоқ кеме</p>
+
+    <!-- Тақырыптар: төртбұрышты карточкалар -->
+    <div id="topics-view">
+      <div class="topic-grid" id="topic-grid"></div>
+    </div>
+
+    <!-- Бір тақырыптың беті -->
+    <div id="topic-view" hidden>
+      <div class="topic-head">
+        <button class="back" id="topic-back">← Тақырыптар</button>
+        <input id="topic-name" class="topic-title" title="Тақырыптың атын өзгерту үшін бас">
+        <button class="del" id="topic-delete">тақырыпты өшіру</button>
+      </div>
+      <form id="principles-form" class="panel">
+        <input type="hidden" name="topic">
+        <input type="text" name="title" placeholder="Қағида" required>
+        <textarea name="text" placeholder="Бұл неге маңызды? Қалай ұстанамын?"></textarea>
+        <div class="actions">
+          <button type="button" class="btn ghost cancel" hidden>Болдырмау</button>
+          <button class="btn">Қосу</button>
+        </div>
+      </form>
+      <div class="list-title" id="principles-title" hidden>Қағидаларым</div>
+      <div id="principles-list"></div>
+    </div>
+  </section>
+
+  <!-- ҰЛТ -->
+  <section class="tab" id="ult">
+    <p class="motto">Жеті атасын білмеген — жетесіз</p>
+
+    <!-- Ұлттың басты беті: шежіре, бөлімдер, күннің мақалы -->
+    <div id="ult-grid-view">
+      <div class="shezhire">
+        <div class="sh-head"><b>Шежірем</b><span>жетінші атадан — өзіме дейін</span></div>
+        <div class="sh-tree" id="shezhire"></div>
+        <div class="sh-me">Мен</div>
+      </div>
+
+      <div class="list-title">Бөлімдер</div>
+      <div class="ult-rows" id="ult-grid"></div>
+
+      <div class="maqal" id="maqal" title="Келесі мақал">
+        <div class="lbl">Күннің мақалы</div>
+        <q id="maqal-text"></q>
+        <span class="nx">басқасын көру үшін бас</span>
+      </div>
+    </div>
+
+    <!-- Бір бөлімнің беті (Салт-дәстүр, Ұлттық әдеп, Киім-кешек...) -->
+    <div id="ult-notes" hidden>
+      <div class="topic-head">
+        <button class="back ult-back">← Ұлт</button>
+        <input id="ult-name" class="topic-title" title="Бөлімнің атын өзгерту үшін бас">
+        <button class="del" id="ult-delete">бөлімді өшіру</button>
+      </div>
+      <form id="ultNotes-form" class="panel">
+        <input type="hidden" name="section">
+        <input type="text" name="title" placeholder="Атауы" required>
+        <textarea name="text" placeholder="Не білемін? Не жаздым?"></textarea>
+        <div class="actions">
+          <button type="button" class="btn ghost cancel" hidden>Болдырмау</button>
+          <button class="btn">Қосу</button>
+        </div>
+      </form>
+      <div class="list-title" id="ultNotes-title" hidden>Жазбалар</div>
+      <div id="ultNotes-list"></div>
+    </div>
+
+    <!-- Тарих бөлімі -->
+    <div id="ult-history" hidden>
+    <div class="topic-head">
+      <button class="back ult-back">← Ұлт</button>
+      <span class="topic-title">Тарих</span>
+    </div>
+
+    <form id="tarikh-form" class="panel">
+      <div class="row">
+        <input type="date" name="date" required>
+        <input type="text" name="title" placeholder="Не болды?" required>
+        <select name="kind" style="flex:0 0 120px">
+          <option value="win">Жеңіс</option>
+          <option value="lesson">Сабақ</option>
+          <option value="turn">Бетбұрыс</option>
+          <option value="start">Бастау</option>
+        </select>
+      </div>
+      <textarea name="text" placeholder="Бұл сені қалай өзгертті?"></textarea>
+      <div class="actions">
+        <button type="button" class="btn ghost cancel" hidden>Болдырмау</button>
+        <button class="btn">Қосу</button>
+      </div>
+    </form>
+    <div class="chips suggest" id="tarikh-suggest"></div>
+    <div class="list-title" id="tarikh-title" hidden>Өмір жолым</div>
+    <div class="timeline" id="tarikh-list"></div>
+    </div>
+  </section>
+
+  <!-- ӘДЕТТЕР -->
+  <section class="tab" id="habits">
+    <p class="motto">Әдет — екінші табиғат</p>
+    <div class="today-bar" id="today-bar"></div>
+    <div class="habits" id="habit-list"></div>
+    <form class="panel h-add" id="habit-form">
+      <input type="text" name="name" placeholder="Жаңа әдет, мысалы: таңертең ерте тұру" required>
+      <button class="btn">Қосу</button>
+    </form>
+  </section>
+
+  <footer>
+    <svg class="oyu"><use href="#oyu"/></svg>
+    <div class="links">
+      <button id="export">Көшірмені жүктеп алу</button>
+      <label>Көшірмені қалпына келтіру<input type="file" id="import" accept=".json" hidden></label>
+    </div>
+  </footer>
+</div>
+
+<script>
+const KEY = 'sozdai-sebya-v1';
+const LH = 32;
+const KINDS = {
+  win:    { name: 'Жеңіс',    color: '#8fb894' },
+  lesson: { name: 'Сабақ',    color: '#d9a55b' },
+  turn:   { name: 'Бетбұрыс', color: '#93a7cf' },
+  start:  { name: 'Бастау',   color: '#c4a0cf' },
+};
+const DEFAULT_TOPICS = ['Салт-дәстүр', 'Үйдегі мінез', 'Сырттағы мінез', 'Достық', 'Денсаулық', 'Білім'];
+const EV_SUGGEST = [
+  ['Дүниеге келдім', 'start'],
+  ['Мектепке бардым', 'start'],
+  ['Мектепті бітірдім', 'win'],
+  ['Алғашқы жұмысым', 'start'],
+  ['Ең үлкен сабағым', 'lesson'],
+  ['Өмірімді өзгерткен шешім', 'turn'],
+  ['Ең үлкен жеңісім', 'win'],
+];
+const ATA_HINTS = ['әкем', 'атам', 'арғы атам', '', '', '', ''];
+const MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+
+const EMPTY = () => ({ diary: [], principles: [], tarikh: [], ultNotes: [], ata: ['', '', '', '', '', '', ''] });
+const DEFAULT_ULT = ['Салт-дәстүр', 'Ұлттық әдеп', 'Киім-кешек'];
+let curTopic = null; // ашық тұрған қағида тақырыбы
+let curUlt = null;   // Ұлт ішінде ашық тұрған бөлім ('history' немесе бөлім id)
+let db = load();
+function load() {
+  let d;
+  try { d = Object.assign(EMPTY(), JSON.parse(localStorage.getItem(KEY))); }
+  catch { d = EMPTY(); }
+  return withTopics(d);
+}
+// Тақырыптар жоқ болса — әдепкі тақырыптар; тақырыбы жоқ ескі қағидалар «Жалпы» тақырыбына түседі
+function withTopics(d) {
+  if (!Array.isArray(d.topics)) d.topics = DEFAULT_TOPICS.map((name, i) => ({ id: 't' + i, name }));
+  const ids = new Set(d.topics.map(t => t.id));
+  const orphans = d.principles.filter(p => !ids.has(p.topic));
+  if (orphans.length) {
+    let general = d.topics.find(t => t.name === 'Жалпы');
+    if (!general) d.topics.push(general = { id: 'tg' + Date.now().toString(36), name: 'Жалпы' });
+    orphans.forEach(p => p.topic = general.id);
+  }
+  // Ұлт бөлімдері
+  if (!Array.isArray(d.ultSections)) d.ultSections = DEFAULT_ULT.map((name, i) => ({ id: 'u' + i, name }));
+  if (!Array.isArray(d.ultNotes)) d.ultNotes = [];
+  // Әдеттер: habits = [{id, name}], habitLog = {id: {'2026-12-06': 1}}
+  if (!Array.isArray(d.habits)) d.habits = [];
+  if (!d.habitLog || typeof d.habitLog !== 'object') d.habitLog = {};
+  return d;
+}
+function store() {
+  try { localStorage.setItem(KEY, JSON.stringify(db)); }
+  catch { console.warn('Сақтау орны қолжетімсіз — деректер жабылғаннан кейін сақталмайды.'); }
+}
+function save() { store(); render(); }
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const fmt = d => { const [y, m, day] = String(d).split('-').map(Number); return m ? `${day} ${MONTHS[m - 1]} ${y}` : String(d); };
+const blank = s => !(s || '').trim();
+const emptyBlock = (title, text) => `<div class="empty"><svg class="oyu"><use href="#oyu"/></svg><b>${title}</b>${text}</div>`;
+
+// Бөлімдер
+function go(tab) {
+  if (!document.getElementById(tab)?.classList.contains('tab')) tab = 'home';
+  document.querySelectorAll('nav button, .tab').forEach(x => x.classList.remove('active'));
+  document.querySelector(`nav [data-tab="${tab}"]`)?.classList.add('active');
+  document.getElementById(tab).classList.add('active');
+  document.body.classList.toggle('on-home', tab === 'home');
+  history.replaceState(null, '', tab === 'home' ? location.pathname : '#' + tab);
+  if (tab !== 'diary') closeBook();
+  if (tab !== 'principles' && curTopic) closeTopic();
+  if (tab !== 'ult' && curUlt) closeUlt();
+  scrollTo(0, 0);
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.tab));
+document.querySelectorAll('.home-card').forEach(c => c.onclick = () => go(c.dataset.go));
+
+/* ===== КҮНДЕЛІК: мұқаба → беттер ===== */
+const cover = document.getElementById('cover');
+const dPage = document.getElementById('d-page');
+const dTitle = document.getElementById('d-title');
+const dText = document.getElementById('d-text');
+let pages = [], cur = 0;
+
+function openBook() {
+  if (cover.classList.contains('opening')) return;
+  cover.classList.add('opening');
+  setTimeout(() => { cover.hidden = true; dPage.hidden = false; showPage(); }, 650);
+}
+// Күнделіктен шыққанда дәптер қайта жабылады
+function closeBook() {
+  if (!dPage.hidden) showPage(pages[cur]); // бос бетті тазалау
+  dPage.hidden = true; cover.hidden = false;
+  cover.classList.remove('opening');
+}
+cover.onclick = openBook;
+cover.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBook(); } };
+
+// Жазылған беттер + соңында әрқашан бір таза бет (бір күнге бірнеше бет жазуға болады)
+function diaryPages() {
+  const p = [...db.diary].sort((a, b) => a.date.localeCompare(b.date) || a.created - b.created);
+  p.push({ virtual: true, date: today(), title: '', text: '' });
+  return p;
+}
+function grow() {
+  dText.style.height = 'auto';
+  dText.style.height = Math.max(LH * 12, Math.ceil(dText.scrollHeight / LH) * LH) + 'px';
+}
+// target жоқ болса: бүгін жазылған соңғы бет, ал ол жоқ болса — таза бет ашылады
+function showPage(target) {
+  db.diary = db.diary.filter(d => !blank(d.title) || !blank(d.text)); // бос беттер сақталмайды
+  store();
+  pages = diaryPages();
+  if (!target) {
+    const last = pages[pages.length - 2];
+    target = last && last.date === today() ? last : null;
+  }
+  cur = target && !target.virtual ? pages.indexOf(target) : pages.length - 1;
+  if (cur < 0) cur = pages.length - 1;
+  const d = pages[cur];
+  dTitle.value = d.title || '';
+  dText.value = d.text || '';
+  document.getElementById('d-date').textContent = fmt(d.date);
+  document.getElementById('d-num').textContent = (cur + 1) + '-бет';
+  grow();
+}
+function saveDiary() {
+  const d = pages[cur];
+  if (d.virtual) { delete d.virtual; d.id = uid(); d.created = Date.now(); db.diary.push(d); }
+  d.title = dTitle.value; d.text = dText.value;
+  store();
+}
+dTitle.oninput = saveDiary;
+dText.oninput = () => { saveDiary(); grow(); };
+// Беттерді пернетақтадағы ← → арқылы парақтау.
+// Жазып отырғанда көрсеткілер курсорды жылжытады, ал курсор мәтіннің шетінде болса — бет ауысады.
+// Парақ айналу анимациясы: бет түбінен (сол жақ шеттен) кітаптағыдай аударылады
+let flipping = false;
+const FLIP = { duration: 850, easing: 'cubic-bezier(.45, .05, .3, 1)' };
+
+function snapshot() { // қазіргі беттің суреті (көшірмесі)
+  const c = dPage.cloneNode(true);
+  c.removeAttribute('id');
+  c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  c.querySelector('textarea').value = dText.value;
+  c.querySelector('input').value = dTitle.value;
+  c.querySelectorAll('input, textarea').forEach(e => e.tabIndex = -1);
+  Object.assign(c.style, {
+    position: 'absolute', top: dPage.offsetTop + 'px', left: dPage.offsetLeft + 'px',
+    width: dPage.offsetWidth + 'px', height: dPage.offsetHeight + 'px', margin: 0,
+    animation: 'none', pointerEvents: 'none',
+  });
+  dPage.parentNode.appendChild(c);
+  return c;
+}
+function shade(el, from, to) {
+  const s = document.createElement('div');
+  s.className = 'flip-shade';
+  el.appendChild(s);
+  s.animate([{ opacity: from }, { opacity: to }], FLIP).onfinish = () => s.remove();
+}
+function turn(dir) {
+  const target = pages[cur + dir];
+  if (!target || flipping) return;
+  flipping = true;
+  const old = snapshot();
+  if (dir > 0) {
+    // келесі бет: ескі парақ солға қарай аударылып кетеді, астынан жаңа бет көрінеді
+    old.style.zIndex = 3;
+    showPage(target);
+    shade(old, 0, 1);
+    old.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }], FLIP)
+      .onfinish = () => { old.remove(); flipping = false; };
+  } else {
+    // алдыңғы бет: парақ сол жақтан қайта аударылып, ескі беттің үстіне жабылады
+    old.style.zIndex = 1;
+    showPage(target);
+    dPage.style.zIndex = 3;
+    shade(dPage, 1, 0);
+    dPage.animate([{ transform: 'rotateY(-180deg)' }, { transform: 'rotateY(0deg)' }], FLIP)
+      .onfinish = () => { old.remove(); dPage.style.zIndex = ''; flipping = false; };
+  }
+}
+document.addEventListener('keydown', e => {
+  if (dPage.hidden || !document.getElementById('diary').classList.contains('active')) return;
+  const editing = document.activeElement === dText || document.activeElement === dTitle;
+  if (e.key === 'Escape' && editing) { document.activeElement.blur(); return; }
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const el = document.activeElement;
+  // жазып отырса — курсор мәтіннің шетінде тұрғанда ғана бет ауысады
+  const atStart = !editing || (el.selectionStart === 0 && el.selectionEnd === 0);
+  const atEnd = !editing || (el.selectionStart === el.value.length && el.selectionEnd === el.value.length);
+  if (e.key === 'ArrowRight' && atEnd && pages[cur + 1]) { e.preventDefault(); el.blur?.(); turn(1); }
+  if (e.key === 'ArrowLeft' && atStart && pages[cur - 1]) { e.preventDefault(); el.blur?.(); turn(-1); }
+});
+
+/* ===== Қағидалар мен Тарих: формалар ===== */
+function setupForm(section, defaults) {
+  const form = document.getElementById(section + '-form');
+  const cancel = form.querySelector('.cancel');
+  const submit = form.querySelector('button:not(.cancel)');
+  const label = submit.textContent;
+  const reset = () => {
+    form.reset(); delete form.dataset.edit;
+    Object.entries(defaults()).forEach(([k, v]) => form.elements[k].value = v);
+    cancel.hidden = true; submit.textContent = label;
+  };
+  reset();
+  cancel.onclick = reset;
+  form.onsubmit = e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (form.dataset.edit) Object.assign(db[section].find(x => x.id === form.dataset.edit), data);
+    else db[section].push({ id: uid(), created: Date.now(), ...data });
+    reset(); save();
+  };
+  return {
+    edit(id) {
+      const item = db[section].find(x => x.id === id);
+      for (const el of form.elements) if (el.name && el.name in item) el.value = item[el.name];
+      form.dataset.edit = id; cancel.hidden = false; submit.textContent = 'Сақтау';
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      form.elements.title.focus();
+    },
+    fill(values, focus) {
+      Object.entries(values).forEach(([k, v]) => form.elements[k].value = v);
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      form.elements[focus].focus();
+    },
+  };
+}
+const forms = {
+  principles: setupForm('principles', () => ({ topic: curTopic || '' })),
+  tarikh: setupForm('tarikh', () => ({ date: today(), kind: 'win' })),
+  ultNotes: setupForm('ultNotes', () => ({ section: curUlt || '' })),
+};
+
+// Шежіре: жетінші ата жоғарыда, әкем төменде, ең астында — Мен
+const shezhire = document.getElementById('shezhire');
+shezhire.innerHTML = ATA_HINTS.map((h, i) => [h, i]).reverse().map(([h, i]) => `
+  <div class="sh-row ${i % 2 ? 'l' : 'r'}" data-row="${i}">
+    <div class="sh-node"><span class="gen">${i + 1}-ата</span>${h ? `<small>${h}</small>` : ''}
+      <input data-i="${i}" placeholder="есімін жаз"></div>
+    <div class="sh-dot"></div>
+  </div>`).join('');
+const markKnown = i => shezhire.querySelector(`[data-row="${i}"]`).classList.toggle('known', !blank(db.ata[i] || ''));
+shezhire.querySelectorAll('input').forEach(inp => {
+  inp.oninput = () => { db.ata[inp.dataset.i] = inp.value; markKnown(inp.dataset.i); store(); };
+});
+
+// Күннің мақалы: күн сайын біреуі, басса — келесісі
+const MAQAL = [
+  'Білім — инемен құдық қазғандай',
+  'Еңбек етсең — емерсің',
+  'Ынтымақ бар жерде — ырыс бар',
+  'Жігітке жеті өнер де аз',
+  'Тіл тас жарады, тас жармаса бас жарады',
+  'Атаның баласы болма, адамның баласы бол',
+  'Сөз сүйектен өтеді',
+  'Отан — оттан да ыстық',
+  'Бірлік болмай, тірлік болмас',
+  'Өнер алды — қызыл тіл',
+  'Үлкенге — құрмет, кішіге — ізет',
+  'Ер жігіт сөзінен танбайды',
+  'Жақсы сөз — жарым ырыс',
+  'Көп сөз — көмір, аз сөз — алтын',
+];
+let maqalIdx = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5) % MAQAL.length;
+const maqalText = document.getElementById('maqal-text');
+maqalText.textContent = MAQAL[maqalIdx];
+document.getElementById('maqal').onclick = () => {
+  maqalText.style.opacity = 0;
+  setTimeout(() => { maqalIdx = (maqalIdx + 1) % MAQAL.length; maqalText.textContent = MAQAL[maqalIdx]; maqalText.style.opacity = 1; }, 220);
+};
+const ULT_DESC = {
+  'Салт-дәстүр': 'Ата-бабадан қалған жол',
+  'Ұлттық әдеп': 'Үлкенге құрмет, кішіге ізет',
+  'Киім-кешек': 'Ұлттық киім және оның мәні',
+};
+
+function tools(section, id, extra = '') {
+  return `<div class="tools">${extra}
+    <button onclick="forms.${section}.edit('${id}')">өзгерту</button>
+    <button class="del" onclick="removeItem('${section}','${id}')">өшіру</button></div>`;
+}
+function removeItem(section, id) {
+  if (!confirm('Жазбаны өшіру керек пе?')) return;
+  db[section] = db[section].filter(x => x.id !== id); save();
+}
+// Қағиданы өз тақырыбының ішінде жоғары/төмен жылжыту
+function move(id, dir) {
+  const a = db.principles, i = a.findIndex(x => x.id === id);
+  let j = i + dir;
+  while (j >= 0 && j < a.length && a[j].topic !== a[i].topic) j += dir;
+  if (j < 0 || j >= a.length) return;
+  [a[i], a[j]] = [a[j], a[i]]; save();
+}
+
+/* ===== Қағидалар: тақырыптар ===== */
+
+const topicName = document.getElementById('topic-name');
+function openTopic(id) {
+  curTopic = id;
+  document.getElementById('topics-view').hidden = true;
+  document.getElementById('topic-view').hidden = false;
+  document.querySelector('#principles-form .cancel').click(); // форманы тазалау
+  render();
+  scrollTo(0, 0);
+}
+function closeTopic() {
+  curTopic = null;
+  document.getElementById('topics-view').hidden = false;
+  document.getElementById('topic-view').hidden = true;
+  render();
+}
+document.getElementById('topic-back').onclick = closeTopic;
+topicName.oninput = () => { const t = db.topics.find(t => t.id === curTopic); if (t) { t.name = topicName.value; store(); } };
+topicName.onblur = () => { if (blank(topicName.value)) { topicName.value = 'Атауы жоқ'; topicName.oninput(); } };
+topicName.onkeydown = e => { if (e.key === 'Enter') topicName.blur(); };
+document.getElementById('topic-delete').onclick = () => {
+  const t = db.topics.find(t => t.id === curTopic);
+  const n = db.principles.filter(p => p.topic === curTopic).length;
+  if (!confirm(`«${t.name}» тақырыбын${n ? ` және ондағы ${n} қағиданы` : ''} өшіру керек пе?`)) return;
+  db.topics = db.topics.filter(x => x.id !== curTopic);
+  db.principles = db.principles.filter(p => p.topic !== curTopic);
+  store(); closeTopic();
+};
+function addTopic() {
+  const t = { id: 't' + uid(), name: 'Жаңа тақырып' };
+  db.topics.push(t); store();
+  openTopic(t.id);
+  topicName.focus(); topicName.select();
+}
+/* ===== Ұлт: Тарих + Салт-дәстүр, Ұлттық әдеп, Киім-кешек... ===== */
+const ultName = document.getElementById('ult-name');
+function openUlt(v) {
+  curUlt = v;
+  document.getElementById('ult-grid-view').hidden = true;
+  document.getElementById('ult-history').hidden = v !== 'history';
+  document.getElementById('ult-notes').hidden = v === 'history';
+  document.querySelector('#ultNotes-form .cancel').click(); // форманы тазалау
+  render();
+  scrollTo(0, 0);
+}
+function closeUlt() {
+  curUlt = null;
+  document.getElementById('ult-grid-view').hidden = false;
+  document.getElementById('ult-history').hidden = true;
+  document.getElementById('ult-notes').hidden = true;
+  render();
+}
+document.querySelectorAll('.ult-back').forEach(b => b.onclick = closeUlt);
+ultName.oninput = () => { const s = db.ultSections.find(s => s.id === curUlt); if (s) { s.name = ultName.value; store(); } };
+ultName.onblur = () => { if (blank(ultName.value)) { ultName.value = 'Атауы жоқ'; ultName.oninput(); } };
+ultName.onkeydown = e => { if (e.key === 'Enter') ultName.blur(); };
+document.getElementById('ult-delete').onclick = () => {
+  const s = db.ultSections.find(s => s.id === curUlt);
+  const n = db.ultNotes.filter(x => x.section === curUlt).length;
+  if (!confirm(`«${s.name}» бөлімін${n ? ` және ондағы ${n} жазбаны` : ''} өшіру керек пе?`)) return;
+  db.ultSections = db.ultSections.filter(x => x.id !== curUlt);
+  db.ultNotes = db.ultNotes.filter(x => x.section !== curUlt);
+  store(); closeUlt();
+};
+function addUltSection() {
+  const s = { id: 'u' + uid(), name: 'Жаңа бөлім' };
+  db.ultSections.push(s); store();
+  openUlt(s.id);
+  ultName.focus(); ultName.select();
+}
+
+function suggest(el, title, items, onPick) {
+  el.innerHTML = items.length ? `<span class="chips-title">${title}</span>` +
+    items.map((it, i) => `<button type="button" class="chip" data-i="${i}">${esc(it[0])}</button>`).join('') : '';
+  el.querySelectorAll('.chip').forEach(c => c.onclick = () => onPick(items[c.dataset.i]));
+}
+
+/* ===== Әдеттер ===== */
+const WD = ['Жс', 'Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб'];
+const dayKey = n => { const t = new Date(); const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - n);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const isDone = (id, n) => !!(db.habitLog[id] || {})[dayKey(n)];
+function streak(id) { // бүгін әлі белгіленбесе — кешеден бастап санаймыз
+  let n = isDone(id, 0) ? 0 : 1, c = 0;
+  while (isDone(id, n)) { c++; n++; }
+  return c;
+}
+function toggleHabit(id, n) {
+  const log = db.habitLog[id] ||= {}, k = dayKey(n);
+  if (log[k]) delete log[k]; else log[k] = 1;
+  save();
+}
+function addHabit(name) {
+  if (blank(name)) return;
+  db.habits.push({ id: 'h' + uid(), name: name.trim() }); save();
+}
+function removeHabit(id) {
+  const h = db.habits.find(h => h.id === id);
+  if (!confirm(`«${h.name}» әдетін өшіру керек пе?`)) return;
+  db.habits = db.habits.filter(x => x.id !== id); delete db.habitLog[id]; save();
+}
+const habitForm = document.getElementById('habit-form');
+habitForm.onsubmit = e => { e.preventDefault(); addHabit(habitForm.elements.name.value); habitForm.reset(); };
+function renderHabits() {
+  const days = [6, 5, 4, 3, 2, 1, 0];
+  const list = document.getElementById('habit-list');
+  const done = db.habits.filter(h => isDone(h.id, 0)).length, all = db.habits.length;
+  document.getElementById('today-bar').innerHTML = all
+    ? `<span>Бүгін</span><b>${done} / ${all}</b><span class="bar"><i style="width:${done / all * 100}%"></i></span>` : '';
+  list.hidden = !all;
+  if (all) {
+    const head = `<div class="h-row head"><span></span>${days.map(n => {
+      return `<span class="${n ? '' : 'td'}">${WD[new Date(dayKey(n) + 'T00:00').getDay()]}<br>${+dayKey(n).slice(8)}</span>`;
+    }).join('')}<span></span></div>`;
+    list.innerHTML = head + db.habits.map(h => {
+      const s = streak(h.id);
+      return `<div class="h-row" data-id="${h.id}">
+        <div class="h-name"><input value="${esc(h.name)}" data-id="${h.id}"><button class="del" title="Өшіру" onclick="removeHabit('${h.id}')">×</button></div>
+        ${days.map(n => `<button class="cell${isDone(h.id, n) ? ' on' : ''}${n ? '' : ' today'}" title="${fmt(dayKey(n))}" onclick="toggleHabit('${h.id}',${n})"></button>`).join('')}
+        <div class="streak${s >= 3 ? ' hot' : ''}" title="қатарынан ${s} күн"><b>${s}</b>күн</div>
+      </div>`;
+    }).join('');
+    list.querySelectorAll('.h-name input').forEach(inp => {
+      inp.oninput = () => { const h = db.habits.find(h => h.id === inp.dataset.id); if (h) { h.name = inp.value; store(); } };
+      inp.onblur = () => { if (blank(inp.value)) { inp.value = 'Атауы жоқ'; inp.oninput(); } };
+      inp.onkeydown = e => { if (e.key === 'Enter') inp.blur(); };
+    });
+  }
+}
+
+function render() {
+  renderHabits();
+  // Қағидалар
+  const count = id => db.principles.filter(p => p.topic === id).length;
+  const grid = document.getElementById('topic-grid');
+  grid.innerHTML = db.topics.map(t => `
+    <button class="topic-card" data-id="${t.id}">
+      <svg class="oyu"><use href="#oyu"/></svg>
+      <b>${esc(t.name)}</b>
+      <small>${count(t.id) ? count(t.id) + ' қағида' : 'бос'}</small>
+    </button>`).join('') +
+    `<button class="topic-card add" id="topic-add"><span class="plus">+</span><b>Жаңа тақырып</b></button>`;
+  grid.querySelectorAll('.topic-card[data-id]').forEach(c => c.onclick = () => openTopic(c.dataset.id));
+  document.getElementById('topic-add').onclick = addTopic;
+
+  if (curTopic) {
+    const t = db.topics.find(t => t.id === curTopic);
+    if (document.activeElement !== topicName) topicName.value = t ? t.name : '';
+    const pr = db.principles.filter(p => p.topic === curTopic);
+    document.getElementById('principles-title').hidden = !pr.length;
+    document.getElementById('principles-list').innerHTML = pr.length ? pr.map((p, i) => `
+      <article class="entry principle">
+        ${tools('principles', p.id, `<button onclick="move('${p.id}',-1)" title="Жоғары">↑</button><button onclick="move('${p.id}',1)" title="Төмен">↓</button>`)}
+        <div class="num">${i + 1}</div>
+        <div>
+          <h3>${esc(p.title)}</h3>
+          ${p.text ? `<p>${esc(p.text)}</p>` : ''}
+        </div>
+      </article>`).join('')
+      : emptyBlock('Бұл тақырыпта әзірге қағида жоқ', 'Жоғарыда алғашқы қағидаңды жаз.');
+  }
+
+  // Ұлт: бөлімдер кең жолдар ретінде (Тарих әрқашан бірінші)
+  const ultGrid = document.getElementById('ult-grid');
+  const nCount = id => db.ultNotes.filter(x => x.section === id).length;
+  const row = (v, name, desc, cnt) => `
+    <button class="ult-row" data-v="${v}">
+      <span class="badge"><span>${esc((name.trim()[0] || '·').toUpperCase())}</span></span>
+      <span class="txt"><b>${esc(name)}</b>${desc ? `<small>${esc(desc)}</small>` : ''}</span>
+      <span class="cnt">${cnt}</span>
+      <span class="arr">→</span>
+    </button>`;
+  ultGrid.innerHTML =
+    row('history', 'Тарих', 'Өмір жолымның маңызды сәттері', db.tarikh.length ? db.tarikh.length + ' оқиға' : '') +
+    db.ultSections.map(s => row(s.id, s.name, ULT_DESC[s.name] || '', nCount(s.id) ? nCount(s.id) + ' жазба' : '')).join('') +
+    `<button class="ult-row add" id="ult-add">+ Жаңа бөлім</button>`;
+  ultGrid.querySelectorAll('.ult-row[data-v]').forEach(c => c.onclick = () => openUlt(c.dataset.v));
+  document.getElementById('ult-add').onclick = addUltSection;
+
+  if (curUlt && curUlt !== 'history') {
+    const s = db.ultSections.find(s => s.id === curUlt);
+    if (document.activeElement !== ultName) ultName.value = s ? s.name : '';
+    const notes = db.ultNotes.filter(x => x.section === curUlt);
+    document.getElementById('ultNotes-title').hidden = !notes.length;
+    document.getElementById('ultNotes-list').innerHTML = notes.length ? notes.map(x => `
+      <article class="entry">${tools('ultNotes', x.id)}
+        <h3>${esc(x.title)}</h3>
+        ${x.text ? `<p>${esc(x.text)}</p>` : ''}
+      </article>`).join('')
+      : emptyBlock('Бұл бөлімде әзірге жазба жоқ', 'Жоғарыда алғашқы жазбаңды жаз.');
+  }
+
+  // Тарих
+  db.ata.forEach((v, i) => {
+    const inp = shezhire.querySelector(`input[data-i="${i}"]`);
+    if (inp && document.activeElement !== inp) inp.value = v || '';
+    if (inp) markKnown(i);
+  });
+  const ev = [...db.tarikh].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  document.getElementById('tarikh-title').hidden = !ev.length;
+  let year = null;
+  document.getElementById('tarikh-list').innerHTML = ev.length ? ev.map(e => {
+    const y = String(e.date).slice(0, 4), k = KINDS[e.kind] || KINDS.win;
+    const mark = y !== year ? `<div class="year">${esc(year = y)}</div>` : '';
+    return `${mark}<article class="entry event" style="--kind:${k.color}">${tools('tarikh', e.id)}
+      <div class="meta"><span style="color:${k.color}">${k.name}</span><span>${esc(fmt(e.date))}</span></div>
+      <h3>${esc(e.title)}</h3>
+      ${e.text ? `<p>${esc(e.text)}</p>` : ''}
+    </article>`;
+  }).join('') : emptyBlock('Сенің тарихың осы жерден басталады', 'Өміріңдегі маңызды сәттерді жаз.');
+  const evTitles = new Set(db.tarikh.map(e => e.title));
+  suggest(document.getElementById('tarikh-suggest'), 'Үлгілер',
+    EV_SUGGEST.filter(([t]) => !evTitles.has(t)),
+    ([title, kind]) => forms.tarikh.fill({ title, kind }, 'date'));
+}
+
+// Резервтік көшірме
+document.getElementById('export').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
+  a.download = `minez-${today()}.json`; a.click();
+};
+document.getElementById('import').onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!confirm('Қазіргі деректерді файлдағы деректермен ауыстыру керек пе?')) return;
+    db = withTopics(Object.assign(EMPTY(), data)); store(); closeTopic(); closeUlt();
+    if (!dPage.hidden) showPage();
+  } catch { alert('Файлды оқу мүмкін болмады.'); }
+  e.target.value = '';
+};
+
+render();
+go(location.hash.slice(1) || 'home');
+</script>
+</body>
+</html>

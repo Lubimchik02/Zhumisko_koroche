@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Айна: «Мінез — жанның айнасы» -->
+  <rect width="64" height="64" rx="14" fill="#16140f"/>
+  <ellipse cx="32" cy="28" rx="15" ry="22" fill="#2a2418"/>
+  <path d="M24 26 L33 14 M25.5 34 L37.5 18" stroke="#f3dcb4" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="32" cy="28" rx="15" ry="22" fill="none" stroke="#d9a55b" stroke-width="4"/>
+  <path d="M32 50 V56 M24 58 H40" stroke="#d9a55b" stroke-width="4" stroke-linecap="round"/>
+</svg>
