@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Sana Doner — COMBO (демо)</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#111;overflow:hidden;font-family:'Rubik','Arial Black',Arial,sans-serif}
+  #wrap{position:absolute;left:50%;top:8px;transform-origin:top center}
+  #stage{position:relative;width:1080px;height:1920px;background:#000;overflow:hidden;border-radius:24px}
+  #scene{position:absolute;inset:0;transform-origin:50% 55%;clip-path:circle(0px at 540px 960px);
+    background:radial-gradient(ellipse 85% 55% at 50% 50%,#FFB866 0%,#FF7F22 42%,#E0500B 72%,#A8330A 100%)}
+  #floor{left:0;top:1150px;width:1080px;height:770px;background:linear-gradient(rgba(150,40,0,0),rgba(150,40,0,.35) 18%,rgba(90,22,0,.62) 100%)}
+  #floorShine{left:90px;top:1185px;width:900px;height:170px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(255,230,190,.45),rgba(255,230,190,0) 70%)}
+  #glow{left:90px;top:520px;width:900px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,200,.55),rgba(255,236,200,0) 65%)}
+  #bokeh{position:absolute;inset:0;pointer-events:none}
+  .bk{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,240,210,.95),rgba(255,200,120,0) 70%)}
+  .abs{position:absolute;will-change:transform,opacity}
+  
+  #rays{left:-160px;top:200px;width:1400px;height:1400px;border-radius:50%;
+    background:repeating-conic-gradient(rgba(255,240,210,.10) 0 8deg,transparent 8deg 18deg);
+    -webkit-mask:radial-gradient(circle,#000 25%,transparent 68%);mask:radial-gradient(circle,#000 25%,transparent 68%)}
+  #city{left:520px;top:88px;font-size:58px;font-weight:500;color:#fff}
+  #head{left:0;width:1080px;top:188px;text-align:center;font-size:88px;font-weight:900;color:#fff;line-height:1;white-space:nowrap;text-shadow:0 3px 0 #FFD9BC,0 6px 0 #F2B184,0 9px 0 #D9773F,0 16px 16px rgba(70,15,0,.45)}
+  #head span{display:inline-block}
+  #off{left:0;width:1080px;top:280px;text-align:center;font-size:220px;font-weight:900;color:#fff;line-height:1;letter-spacing:-4px;text-shadow:0 4px 0 #FFE1C9,0 8px 0 #F7BE93,0 12px 0 #E8975F,0 16px 0 #CF6C31,0 20px 0 #B0521C,0 32px 30px rgba(70,15,0,.5)}
+  .pill{display:inline-block;background:#fff;border-radius:60px;font-weight:700;color:#2B1A10;white-space:nowrap}
+  #badge{left:0;width:1080px;top:440px;text-align:center}
+  #badge .pill{font-size:52px;color:#FF5E0E;padding:14px 46px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+  #cola{left:603px;top:580px;width:303px}
+  #fries{left:93px;top:720px;width:392px}
+  #doner{left:396px;top:540px;width:289px}
+  #sauce{left:560px;top:1147px;width:190px}
+  #stream{z-index:3} #doner{z-index:2}
+  #sauce.food{transform-origin:50% 50%}
+  .food{filter:drop-shadow(0 26px 22px rgba(60,12,0,.45));transform-origin:50% 100%;-webkit-box-reflect:below -6px linear-gradient(transparent 78%,rgba(255,255,255,.22))}
+  #sauce.food{-webkit-box-reflect:none}
+  #pg{position:absolute;inset:0;transform-origin:540px 1475px;z-index:4}
+  #pill{left:110px;top:1350px;width:860px;height:250px;border-radius:56px;overflow:hidden;
+    background:linear-gradient(#FFFFFF,#FFF4E8 55%,#FFE0C2);box-shadow:inset 0 6px 0 rgba(255,255,255,.95),0 8px 0 #F2C39A,0 16px 0 #D99A63,0 36px 44px rgba(60,12,0,.5)}
+  #shineBar{position:absolute;top:-40px;left:0;width:140px;height:330px;transform:translateX(-300px) skewX(-20deg);
+    background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95),rgba(255,255,255,0))}
+  .tile{top:1365px;width:140px;height:220px;border-radius:30px;background:#FF5E0E;box-shadow:0 10px 0 #B83F05;display:flex;align-items:center;justify-content:center;font-size:140px;font-weight:900;color:rgba(255,255,255,.35)}
+  .dg,#tg{position:absolute;left:0;top:0;width:140px;height:220px;display:flex;align-items:center;justify-content:center;font-size:200px;font-weight:900;color:#FF5E0E;line-height:1;text-shadow:0 3px 0 #F0560B,0 6px 0 #D94C07,0 9px 0 #C04205,0 12px 0 #A33703,0 22px 18px rgba(80,20,0,.35)}
+  .dg .bub{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px;border-radius:50%;background:#FF5E0E;border:10px solid #fff;box-shadow:0 12px 18px rgba(80,30,0,.3)}
+  .dg span{position:relative}
+  #tg{left:802px;top:1365px}
+  #inside{left:0;width:1080px;top:1645px;text-align:center;font-size:46px;font-weight:700;color:#2B1A10}
+  #inside b{color:#FF5E0E}
+  #cta{left:0;width:1080px;top:1680px;text-align:center}
+  #cta .c{display:inline-block;background:linear-gradient(#fff,#FFF1E2);color:#C64708;font-size:52px;font-weight:700;padding:18px 56px;border-radius:70px;border:5px solid #FF6A13;box-shadow:0 10px 0 rgba(198,71,8,.25)}
+  #cta .c b{color:#FF5E0E;font-weight:900}
+  #logo{left:390px;top:810px;width:300px;height:300px;z-index:5}
+  #balls{position:absolute;inset:0;pointer-events:none;z-index:6}
+  .ball{position:absolute;width:168px;height:168px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:46px;box-shadow:inset -10px -14px 0 rgba(0,0,0,.14),0 6px 10px rgba(0,0,0,.25)}
+  #ui{position:fixed;left:0;right:0;bottom:8px;display:flex;gap:10px;justify-content:center;align-items:center;color:#ccc;font:14px Arial}
+  #ui button{background:#FF6A13;color:#fff;border:0;border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer}
+  #ui input{width:260px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div id="scene">
+    <div id="glow" class="abs"></div>
+    <div id="floor" class="abs"></div>
+    <div id="floorShine" class="abs"></div>
+    <div id="bokeh"></div>
+    <div id="rays" class="abs"></div>
+    <div id="city" class="abs">Актобе</div>
+    <div id="head" class="abs"><span>Барлық</span> <span>комболарға</span></div>
+    <div id="off" class="abs">−20%</div>
+
+    <!-- COLA -->
+    <img id="cola" class="abs food" src="assets/cola.png" alt="">
+    <!-- FRIES -->
+    <img id="fries" class="abs food" src="assets/fries.png" alt="">
+    <!-- DONER: photo + steam + glossy sauce overlay (image pixel coords 584x1416) -->
+    <div id="doner" class="abs food">
+      <svg id="steam" viewBox="0 0 289 320" style="position:absolute;left:0;top:-300px;width:100%;height:320px;overflow:visible;filter:blur(7px)">
+        <path class="wisp" d="M95 320 C 70 260, 125 220, 98 160 S 115 70, 92 10" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <path class="wisp" d="M150 320 C 130 255, 175 215, 150 150 S 168 60, 146 0" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <path class="wisp" d="M205 320 C 185 262, 232 225, 206 165 S 222 80, 200 20" stroke="#fff" stroke-width="15" fill="none" stroke-linecap="round"/>
+      </svg>
+      <img src="assets/doner.png" alt="" style="display:block;width:100%">
+      <svg viewBox="0 0 584 1416" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible">
+        <defs><linearGradient id="sauceG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB052"/><stop offset=".5" stop-color="#FF8A1E"/><stop offset="1" stop-color="#E06A06"/></linearGradient></defs>
+        <defs><filter id="liquid" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/>
+          <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" result="goo"/>
+          <feOffset in="goo" dy="9" result="off"/><feFlood flood-color="#4a1600" flood-opacity=".55"/><feComposite in2="off" operator="in"/><feGaussianBlur stdDeviation="5.3999999999999995" result="shadow"/>
+          <feGaussianBlur in="goo" stdDeviation="4.5" result="gb"/>
+          <feDiffuseLighting in="gb" surfaceScale="4" diffuseConstant="1" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="68"/></feDiffuseLighting>
+          <feComposite in="goo" in2="dif" operator="arithmetic" k1="1.22" k2="0" k3="0" k4="0" result="shaded"/>
+          <feSpecularLighting in="gb" surfaceScale="5" specularConstant="1.7" specularExponent="24" lighting-color="#fff" result="spec"><fePointLight x="180" y="-150" z="380"/></feSpecularLighting>
+          <feComposite in="spec" in2="goo" operator="in" result="specIn"/>
+          <feComposite in="shaded" in2="specIn" operator="arithmetic" k2="1" k3=".9" result="lit"/>
+          <feComposite in="lit" in2="goo" operator="in" result="litIn"/>
+          <feMerge><feMergeNode in="shadow"/><feMergeNode in="litIn"/></feMerge>
+        </filter></defs>
+        <clipPath id="fillClip" clipPathUnits="userSpaceOnUse"><polygon points="18,200 55,145 150,85 260,62 380,48 500,85 572,160 568,255 455,322 330,398 232,462 160,412 110,352 40,262"/></clipPath>
+        <g id="goo" filter="url(#liquid)"><g id="gooIn" clip-path="url(#fillClip)"></g><g id="gooOut"></g></g>
+        <path id="sDrip" d="M0 0"/><path id="sPud" d="M0 0"/><ellipse id="sShine" rx="0" ry="0"/>
+      </svg>
+    </div>
+
+    <!-- SAUCE STREAM (stage coords): glossy body + highlight + small splash -->
+    <svg id="stream" class="abs" viewBox="0 0 1080 1920" style="left:0;top:0;width:1080px;height:1920px;pointer-events:none;overflow:visible">
+      <defs><filter id="liquidS" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>
+          <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" result="goo"/>
+          <feOffset in="goo" dy="5" result="off"/><feFlood flood-color="#4a1600" flood-opacity=".55"/><feComposite in2="off" operator="in"/><feGaussianBlur stdDeviation="3" result="shadow"/>
+          <feGaussianBlur in="goo" stdDeviation="2.5" result="gb"/>
+          <feDiffuseLighting in="gb" surfaceScale="4" diffuseConstant="1" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="68"/></feDiffuseLighting>
+          <feComposite in="goo" in2="dif" operator="arithmetic" k1="1.22" k2="0" k3="0" k4="0" result="shaded"/>
+          <feSpecularLighting in="gb" surfaceScale="5" specularConstant="1.7" specularExponent="24" lighting-color="#fff" result="spec"><fePointLight x="420" y="300" z="260"/></feSpecularLighting>
+          <feComposite in="spec" in2="goo" operator="in" result="specIn"/>
+          <feComposite in="shaded" in2="specIn" operator="arithmetic" k2="1" k3=".9" result="lit"/>
+          <feComposite in="lit" in2="goo" operator="in" result="litIn"/>
+          <feMerge><feMergeNode in="shadow"/><feMergeNode in="litIn"/></feMerge>
+        </filter></defs>
+      <g id="sGoo" filter="url(#liquidS)"></g>
+    </svg>
+
+    <!-- SAUCE CUP (photo) -->
+    <img id="sauce" class="abs food" src="assets/sauce.png" alt="">
+
+    <div id="pg">
+      <div id="pill" class="abs"><div id="shineBar"></div></div>
+      <div class="dg" id="d0"><span>3</span></div><div class="dg" id="d1"><span>4</span></div>
+      <div class="dg" id="d2"><span>9</span></div><div class="dg" id="d3"><span>0</span></div>
+      <div class="dg" id="d4"><span>₸</span></div>
+    </div>
+    <div id="cta" class="abs"><span class="c">Можно <b>в кафе</b> и <b>доставкой</b></span></div>
+  </div>
+
+  <!-- LOGO -->
+  <svg id="logo" class="abs" viewBox="0 0 300 300">
+    <circle cx="150" cy="150" r="140" fill="#2B1A10" stroke="#FF6A13" stroke-width="16"/>
+    <circle cx="150" cy="150" r="118" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 10" opacity=".6"/>
+    <text x="150" y="122" text-anchor="middle" font-family="Rubik,Arial Black" font-weight="900" font-size="62" fill="#fff">SANA</text>
+    <rect x="95" y="138" width="110" height="34" rx="17" fill="#EBC58E" transform="rotate(-8 150 155)"/>
+    <ellipse cx="204" cy="147" rx="12" ry="17" fill="#7E3A1B" transform="rotate(-8 150 155)"/>
+    <text x="150" y="222" text-anchor="middle" font-family="Rubik,Arial Black" font-weight="900" font-size="50" fill="#FF6A13">DONER</text>
+  </svg>
+
+  <div id="balls"></div>
+</div></div>
+
+<div id="ui">
+  <button id="pp">⏸ Пауза</button><button id="rs">↺ Заново</button>
+  <input id="sc" type="range" min="0" max="12.9" step="0.01" value="0"><span id="tm">0.00 c</span>
+</div>
+
+<script>
+const DUR = 12.9;
+const BALLS = 11.2;   // when the ball rain starts
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P = (t,a,d)=>clamp((t-a)/d);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const back = x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const outC = x=>1-Math.pow(1-x,3);
+const outQ = x=>1-Math.pow(1-x,5);   // soft landing, no overshoot
+const DT = 0, FR = -4, CR = 4;   // doner tilt + mirrored outward tilt of fries/cola                      // doner rests slightly tilted
+const inOut = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const inQ = x=>x*x;
+const set=(el,tf,op)=>{el.style.transform=tf; if(op!==undefined) el.style.opacity=op;};
+
+// fit stage
+// ---- realism extras ----
+const bokeh=[]; { let sd=11; const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let i=0;i<30;i++){ const e=document.createElement('div'); e.className='bk'; const z=8+r()*34;
+    Object.assign(e.style,{width:z+'px',height:z+'px',filter:`blur(${(r()*3).toFixed(1)}px)`});
+    document.getElementById('bokeh').appendChild(e); bokeh.push({e,x:r()*1080,y:r()*1920,v:25+r()*55,ph:r()*6,o:.25+r()*.55}); } }
+function extra(t){
+  $('scene').style.transform=`scale(${1+0.035*inOut(P(t,1,9))})`;
+  $('glow').style.opacity=0.75+Math.sin(t*1.3)*0.2;
+  bokeh.forEach(b=>{ const y=((b.y-t*b.v)%1920+1920)%1920, x=b.x+Math.sin(t*0.8+b.ph)*18;
+    b.e.style.transform=`translate(${x}px,${y}px)`; b.e.style.opacity=b.o*(0.6+0.4*Math.sin(t*2+b.ph)); });
+  document.querySelectorAll('.wisp').forEach((w,i)=>{ const ph=((t*0.45+i/3)%1);
+    w.style.transform=`translateY(${-ph*110}px)`; w.style.opacity=Math.sin(ph*Math.PI)*0.38*P(t,2.6,0.8); });
+  const sh=((t-(W0S+1.4))%2.6+2.6)%2.6, on=t>W0S+1.4; // shine sweep across the price every 2.6 s
+  $('shineBar').style.transform=`translateX(${on?lerp(-300,1100,clamp(sh/0.9)):-300}px) skewX(-20deg)`;
+}
+function fit(){const s=Math.min(innerWidth/1080,(innerHeight-56)/1920);$('wrap').style.transform=`translateX(-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+// balls (hex packing)
+const shade=(hex,a)=>{const n=parseInt(hex.slice(1),16);const c=[n>>16,(n>>8)&255,n&255].map(v=>Math.max(0,Math.min(255,v+a)));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');};
+const COLORS=[['#FFB400','#fff'],['#F2231C','#fff'],['#FF6A13','#fff'],['#FFB400','#fff'],['#F2231C','#fff']];   // flat, minimal like the burger video
+const balls=[];const D=200,cols=6,stepX=1080/cols,stepY=160,rows=Math.ceil(1920/stepY)+1;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(let r=0;r<rows;r++)for(let c=0;c<cols+1;c++){
+  const x=c*stepX+(r%2?stepX/2:0)-D/2+ (rnd()-.5)*14, y=r*stepY-D/2+(rnd()-.5)*10;
+  const [bg,fg]=COLORS[Math.floor(rnd()*COLORS.length)];
+  const el=document.createElement('div');el.className='ball';el.textContent='−20%';
+  el.style.background=bg;
+  el.style.boxShadow='0 8px 18px rgba(60,10,0,.28)';
+  const sc=0.94+rnd()*0.12, Ds=D*sc;
+  el.style.width=el.style.height=Ds+'px'; el.style.fontSize=(64*sc)+'px'; el.style.letterSpacing='-2px';
+  el.style.color=fg; el.style.textShadow='none';el.style.left=(x+D/2-Ds/2)+'px';el.style.top=(y+D/2-Ds/2)+'px';
+  $('balls').appendChild(el);
+  const cx=x+D/2-540, cy=y+D/2-960, dist=Math.hypot(cx,cy)/1100;
+  balls.push({el,start:BALLS+(rows-1-r)*0.045+rnd()*0.12,h:-y-D-rnd()*320,rot:(rnd()<0.55?(rnd()-.5)*30:(rnd()-.5)*140),dx:(rnd()-.5)*160,spin:(rnd()-.5)*400,ang:Math.atan2(cy,cx),dist,spin:(rnd()-.5)*240});
+}
+
+const words=[...$('head').children];
+// [id, start, index, digit start point (stage px), digit slot center x]
+// sauce: glides in from the left (S_ARR s), pours from above S_P0→S_P1, glides to REST (S_LEAVE s)
+const S_IN=3.7, S_ARR=1.1, S_P0=S_IN+S_ARR, S_P1=S_P0+1.2, S_LEAVE=1.0;
+const ABOVE={tilt:-100}, ARC={x0:515,x1:737,y:585,h:30}, REST={x:655,y:1240};
+let sauceNow={pouring:false};
+let donerBob=0;
+const W0S=7.0;
+const PX=[207,397,552,707,872]; // price character centers: 3 4 9 0 ₸
+const food=[['doner',1.6,0,[510,1030],207],['fries',2.3,1,[295,790],397],['cola',3.0,2,[770,720],552],['sauce',3.7,3,[895,1150],707]];
+
+const SHIFT=0.6; // fast intro: everything after the logo starts 0.6 s earlier
+function render(t0){
+  const t=t0+SHIFT;
+  // LOGO intro (quick flash: pop 0–0.25 s, reveal 0.25–0.7 s)
+  const l1=back(P(t0,0,0.25)), mv=inOut(P(t0,0.3,0.45));
+  const ly=lerp(0,-840,mv), ls=lerp(1,0.42,mv)*l1, lr=lerp(-120,0,outC(P(t0,0,0.35)));
+  set($('logo'),`translate(${lerp(0,-110,mv)}px,${ly}px) scale(${ls}) rotate(${lr}deg)`);
+  // circle reveal
+  const rp=P(t0,0.25,0.45); const R=t0<0.25?0:lerp(140,2300,inOut(rp));
+  $('scene').style.clipPath=`circle(${R}px at 540px 960px)`;
+  set($('rays'),`rotate(${t*9}deg) scale(${lerp(.4,1,outC(P(t,0.9,1)))})`);
+  // COMBO letters
+  // top: logo slides left, city fades in, headline words rise, −20% stamps in
+  set($('city'),`translateX(${lerp(-40,0,outC(P(t,1.0,0.4)))}px)`,P(t,1.0,0.3));
+  words.forEach((s,i)=>{const p=P(t,1.05+i*0.12,0.45);
+    s.style.transform=`translateY(${lerp(80,0,back(p))}px)`; s.style.opacity=Math.min(1,p*3);});
+  const op=P(t,1.4,0.4);
+  set($('off'),`scale(${lerp(2.4,1,outC(op))*(1+Math.sin(t*4)*0.025*P(t,2,0.4))})`,Math.min(1,op*3));
+  // food fly-ins + idle bob
+  food.forEach(([id,st,i,[sx,sy],tx])=>{
+    const p=outQ(P(t,st,0.95)), el=$(id);
+    // gentle floating after landing: slow up/down drift + light sway, each dish out of phase
+    const ramp=inOut(P(t,st+0.6,0.6));
+    const bob=Math.sin(t*2.1+i*1.6)*16*ramp;
+    const SQ=` rotate(${Math.sin(t*1.6+i*2.1)*2.5*ramp}deg)`;
+    let tf='';
+    if(id==='doner') tf=`translate(${lerp(-1000,0,p)}px,${bob}px) rotate(${lerp(-30,DT,p)}deg)`+SQ;
+    if(id==='fries') tf=`translate(0,${lerp(-1300,0,p)+bob}px) rotate(${lerp(12,FR,p)}deg)`+SQ;
+    if(id==='cola')  tf=`translate(${lerp(900,0,p)}px,${bob}px) rotate(${lerp(15,CR,p)}deg)`+SQ;
+    if(id==='sauce'){ // arrives from the left, circles the doner pouring without stopping, then lands at its place
+      // slow glide in from the left -> hover above the doner, tilt and pour with a soft sway -> glide down to its place
+      // one pass left -> right along a crescent arc over the doner top, then straight down to its place
+      const e1=inOut(P(t,S_IN,S_ARR)), u=inOut(P(t,S_P0,S_P1-S_P0));
+      const tilt=inOut(P(t,S_P0-0.25,0.3))*(1-inOut(P(t,S_P1-0.15,0.3))), lv=inOut(P(t,S_P1,S_LEAVE));
+      const ax=lerp(ARC.x0,ARC.x1,u), ay=ARC.y-Math.sin(u*Math.PI)*ARC.h;      // crescent path
+      const X=lerp(t<S_P0?lerp(-240,ARC.x0,e1):ax, REST.x, lv);
+      const Y=lerp(t<S_P0?lerp(760,ARC.y,e1)-Math.sin(e1*Math.PI)*70:ay, REST.y, lv);
+      const R=tilt*ABOVE.tilt+(1-tilt)*lerp(-18,0,e1)*(1-lv);
+      const sb=Math.sin(t*2.1+i*1.6)*16*inOut(P(t,S_P1+S_LEAVE,0.8));
+      tf=`translate(${X-REST.x}px,${Y-REST.y+sb}px) rotate(${R}deg)`;
+      el.style.zIndex=3;
+      sauceNow={X,Y,R,pouring:tilt>0.55};
+    }
+    if(id==='doner') donerBob=bob;
+    set(el,tf,P(t,st,0.05));
+  });
+  // SAUCE STREAM: liquid rope from the cup lip down onto the filling (tapered, wobbling, pooling where it lands)
+  const s=sauceNow, sg=$('sGoo');
+  if(!sg.__c){ sg.__c=[]; for(let k=0;k<34;k++){ const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('fill',k%5?'#FF6F0A':'#F0600A'); sg.appendChild(c); sg.__c.push(c);} }
+  const so=s.pouring?Math.min(P(t,S_P0-0.05,0.15),1-P(t,S_P1-0.12,0.15)):0;
+  if(so>0){
+    const rr=s.R*Math.PI/180, lx=s.X+Math.sin(rr)*80, ly=s.Y-Math.cos(rr)*80+6;
+    const su=inOut(P(t,S_P0,S_P1-S_P0)), ty=Math.max(ly+40, lerp(661,641,su)-Math.sin(su*Math.PI)*16+donerBob);
+    const N=28, len=(ty-ly)*Math.min(1,so*1.6);                 // stream grows down at start, thins out at the end
+    sg.__c.forEach((c,k)=>{
+      if(k<N){ const u=k/(N-1), y=ly+u*len, x=lx+Math.sin(t*9+u*7)*3*u - u*u*6;
+        const r=(lerp(13,7.5,u)+Math.sin(t*23+k*1.7)*1.1)*Math.min(1,so*1.3);
+        c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',Math.max(0,r)); }
+      else { const j=k-N, ang=j/(34-N)*Math.PI*2+t*2;           // small pool where the stream lands
+        c.setAttribute('cx',lx-6+Math.cos(ang)*12*so); c.setAttribute('cy',ly+len+Math.sin(ang)*4*so); c.setAttribute('r',9*so*(len/(ty-ly))); }
+    });
+  } else if(sg.__c) sg.__c.forEach(c=>c.setAttribute('r',0));
+  // SAUCE ON THE DONER: pools inside the filling (clipped by the lavash rim) and seeps down between the meat,
+  // then spills over the rim, runs down the outer edges of the lavash and drips over the fold, each drip ending in a drop
+  const gz=$('goo');
+  if(!gz.__in){ const NS='http://www.w3.org/2000/svg'; let sd=9; const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    const mk=(par,fill)=>{const c=document.createElementNS(NS,'circle'); c.setAttribute('fill',fill); par.appendChild(c); return c;};
+    gz.__in=[];
+    for(let k=0;k<110;k++){ const u=r(), x=lerp(30,566,u), band=lerp(228,190,u)-Math.sin(u*Math.PI)*45;
+      const deep=r()<0.5, y=deep? band+35+r()*lerp(230,110,u) : band+(r()-.5)*55;      // deep = sauce seeping down onto the lower meat
+      const c=mk($('gooIn'),k%4?'#FF6F0A':'#F0600A'); c.setAttribute('cx',x+(r()-.5)*24); c.setAttribute('cy',y);
+      gz.__in.push({c,u,deep,base:deep?6+r()*7:11+r()*11}); }
+    gz.__drips=[
+      {d:'M24 225 C 17 270, 18 310, 22 355', u:0.0, lag:0.45, dur:1.8, r0:11, r1:7},   // left outer edge
+      {d:'M569 200 C 579 248, 578 292, 574 335', u:1.0, lag:0.25, dur:1.7, r0:11, r1:7}, // right outer edge
+      {d:'M330 396 C 332 412, 330 428, 331 446', u:0.55, lag:0.9, dur:1.3, r0:9, r1:6},   // over the fold
+      
+      {d:'M192 424 C 194 440, 192 455, 193 472', u:0.30, lag:1.2, dur:1.3, r0:9, r1:6}
+    ].map(o=>{ const path=document.createElementNS(NS,'path'); path.setAttribute('d',o.d); path.setAttribute('fill','none'); $('gooOut').appendChild(path);
+      const PL=path.getTotalLength(), pts=[]; for(let k=0;k<30;k++){ const v=k/29, q=path.getPointAtLength(v*PL); const c=mk($('gooOut'),k%4?'#FF6F0A':'#F0600A'); c.setAttribute('cx',q.x); c.setAttribute('cy',q.y); pts.push({c,v}); }
+      return {...o,pts,end:path.getPointAtLength(PL),bulb:mk($('gooOut'),'#FF6F0A')}; }); }
+  const pos=t>S_P0? inOut(P(t,S_P0,S_P1-S_P0)) : -1;          // where the stream is now (0 = left edge, 1 = right edge)
+  const seep=0.55*outC(P(t,S_P0+0.35,2.0)), spread=0.8+0.2*outC(P(t,S_P1-0.3,1.5));
+  gz.__in.forEach(o=>{ const hit=outC(clamp((pos-o.u+0.05)/0.12)); o.c.setAttribute('r',o.base*hit*(o.deep?seep:spread)); });
+  gz.__drips.forEach((dr,i)=>{ const t0=S_P0+dr.u*(S_P1-S_P0)+dr.lag, pr=outC(P(t,t0,dr.dur));   // drips slow down as sauce runs out
+    dr.pts.forEach(o=>o.c.setAttribute('r',lerp(dr.r0,dr.r1,o.v)*outC(clamp((pr-o.v)/0.06))));
+    const b2=outC(P(t,t0+dr.dur*0.8,0.6)), sg=Math.sin(t*2.4+i*2)*2.5*b2;
+    dr.bulb.setAttribute('cx',dr.end.x); dr.bulb.setAttribute('cy',dr.end.y+7*b2+sg); dr.bulb.setAttribute('r',dr.r1*1.7*b2); });
+  const pud=0;
+  $('sPud').style.transform=`scale(${pud})`; $('sPud').style.transformOrigin='150px 72px'; $('sPud').style.opacity=pud>0?1:0;
+  $('sShine').style.opacity=pud;
+  // PRICE WAVE: pill and characters surf in from bottom-right to the left
+  const W0=W0S;
+  const pe=P(t,W0,0.7), pw=outC(pe);
+  set($('pill'),`translate(${lerp(1150,0,pw)}px,${lerp(260,0,pw)+Math.sin(pe*Math.PI*3)*50*(1-pe)}px) rotate(${Math.sin(pe*Math.PI*3)*6*(1-pe)}deg)`,pe>0?1:0);
+  PX.forEach((cx,i)=>{
+    const ce=P(t,W0+0.12+i*0.09,0.75), e=outC(ce);
+    const ripple=-Math.sin(Math.PI*P(t,W0+1.05+(4-i)*0.06,0.3))*34; // a second wave runs right-to-left
+    const x=lerp(1150,0,e)+cx-70, y=1365+lerp(320,0,e)+Math.sin(ce*Math.PI*3)*80*(1-ce)+ripple;
+    const d=$('d'+i);
+    d.style.transform=`translate(${x}px,${y}px) rotate(${Math.sin(ce*Math.PI*3)*18*(1-ce)}deg)`;
+    d.style.opacity=ce>0?1:0;
+  });
+  const pop=1+0.08*Math.sin(Math.PI*P(t,W0+0.95,0.3)), pulse=t>W0+1.6?1+Math.sin(t*6)*0.03:1;
+  $('pg').style.transform=`scale(${pop*pulse}) rotate(${-3*outC(P(t,W0+0.95,0.3))}deg)`;
+  // badge stamp + contents line + CTA
+  const cp=back(P(t,W0+1.2,0.45)), cpl=t>W0+1.7?1+Math.sin(t*7)*0.04:1;
+  set($('cta'),`translateY(${lerp(160,0,cp)}px) scale(${cpl})`,P(t,W0+1.2,0.15));
+  // under the balls: hide the poster so the burst reveals black -> loop restarts at the logo
+  extra(t);
+  $('logo').style.opacity=1-P(t,BALLS+0.55,0.15);
+  // balls: fall, settle, burst
+  balls.forEach(b=>{
+    const f=P(t,b.start,0.55);
+    if(t<b.start){b.el.style.display='none';return;}
+    b.el.style.display='flex';
+    let y=lerp(b.h,0,inQ(f)); if(f>=1){const s=P(t,b.start+0.55,0.45);y=-Math.abs(Math.sin(s*Math.PI*2))*30*(1-s);}   // two decaying bounces
+    const x=b.dx*(1-outC(f));
+    const mb=f<1?Math.sin(f*Math.PI*0.5+0.3)*4*(1-f*0.6):0;
+    b.el.style.filter=mb>0.3?`blur(${mb.toFixed(1)}px)`:"none";
+    b.el.style.transform=`translate(${x}px,${y}px) rotate(${b.rot+b.spin*(1-outC(f))}deg) scaleY(${1+0.1*(f<1?1-f:0)})`;
+  });
+}
+
+let t0=performance.now(), paused=false, cur=0;
+function loop(now){ if(!paused){cur=((now-t0)/1000)%DUR;} render(cur); $('sc').value=cur; $('tm').textContent=cur.toFixed(2)+' c'; requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+$('pp').onclick=()=>{paused=!paused; if(!paused) t0=performance.now()-cur*1000; $('pp').textContent=paused?'▶ Играть':'⏸ Пауза';};
+$('rs').onclick=()=>{t0=performance.now();cur=0;};
+$('sc').oninput=e=>{paused=true;cur=+e.target.value;$('pp').textContent='▶ Играть';};
+window.seek=t=>{paused=true;cur=t;render(t);};
+</script>
+</body>
+</html>

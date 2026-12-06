@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Sana Doner — COMBO (демо)</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#111;overflow:hidden;font-family:'Rubik','Arial Black',Arial,sans-serif}
+  #wrap{position:absolute;left:50%;top:8px;transform-origin:top center}
+  #stage{position:relative;width:1080px;height:1920px;background:#000;overflow:hidden;border-radius:24px}
+  #scene{position:absolute;inset:0;background:#FFE9D2;clip-path:circle(0px at 540px 960px)}
+  .abs{position:absolute;will-change:transform,opacity}
+  #orange{left:-300px;top:-520px;width:1680px;height:1120px;border-radius:50%;background:linear-gradient(#FF7A1F,#FF5E0E)}
+  #rays{left:-160px;top:200px;width:1400px;height:1400px;border-radius:50%;
+    background:repeating-conic-gradient(rgba(255,122,40,.22) 0 8deg,transparent 8deg 18deg);
+    -webkit-mask:radial-gradient(circle,#000 25%,transparent 68%);mask:radial-gradient(circle,#000 25%,transparent 68%)}
+  #city{left:520px;top:88px;font-size:58px;font-weight:500;color:#fff}
+  #head{left:0;width:1080px;top:188px;text-align:center;font-size:88px;font-weight:900;color:#fff;line-height:1;white-space:nowrap;text-shadow:0 8px 0 #C64708}
+  #head span{display:inline-block}
+  #off{left:0;width:1080px;top:280px;text-align:center;font-size:220px;font-weight:900;color:#fff;line-height:1;letter-spacing:-4px;text-shadow:0 12px 0 #C64708}
+  .pill{display:inline-block;background:#fff;border-radius:60px;font-weight:700;color:#2B1A10;white-space:nowrap}
+  #badge{left:0;width:1080px;top:440px;text-align:center}
+  #badge .pill{font-size:52px;color:#FF5E0E;padding:14px 46px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+  #cola{left:590px;top:628px;width:340px}
+  #fries{left:100px;top:710px;width:400px}
+  #doner{left:380px;top:560px;width:320px}
+  #sauce{left:600px;top:1177px;width:180px}
+  #stream{z-index:3} #doner{z-index:2}
+  #sauce.food{transform-origin:50% 50%}
+  .food{filter:drop-shadow(0 22px 18px rgba(80,30,0,.28));transform-origin:50% 100%}
+  #pg{position:absolute;inset:0;transform-origin:540px 1475px;z-index:4}
+  #pill{left:110px;top:1350px;width:860px;height:250px;border-radius:56px;background:#FF5E0E;box-shadow:0 16px 0 #B83F05}
+  .tile{top:1365px;width:140px;height:220px;border-radius:30px;background:#FF5E0E;box-shadow:0 10px 0 #B83F05;display:flex;align-items:center;justify-content:center;font-size:140px;font-weight:900;color:rgba(255,255,255,.35)}
+  .dg,#tg{position:absolute;left:0;top:0;width:140px;height:220px;display:flex;align-items:center;justify-content:center;font-size:200px;font-weight:900;color:#fff;line-height:1}
+  .dg .bub{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px;border-radius:50%;background:#FF5E0E;border:10px solid #fff;box-shadow:0 12px 18px rgba(80,30,0,.3)}
+  .dg span{position:relative}
+  #tg{left:802px;top:1365px}
+  #inside{left:0;width:1080px;top:1645px;text-align:center;font-size:46px;font-weight:700;color:#2B1A10}
+  #inside b{color:#FF5E0E}
+  #cta{left:0;width:1080px;top:1680px;text-align:center}
+  #cta .c{display:inline-block;background:#fff;color:#C64708;font-size:52px;font-weight:700;padding:18px 56px;border-radius:70px;border:5px solid #FF6A13;box-shadow:0 10px 0 rgba(198,71,8,.25)}
+  #cta .c b{color:#FF5E0E;font-weight:900}
+  #logo{left:390px;top:810px;width:300px;height:300px;z-index:5}
+  #balls{position:absolute;inset:0;pointer-events:none;z-index:6}
+  .ball{position:absolute;width:168px;height:168px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:46px;box-shadow:inset -10px -14px 0 rgba(0,0,0,.14),0 6px 10px rgba(0,0,0,.25)}
+  #ui{position:fixed;left:0;right:0;bottom:8px;display:flex;gap:10px;justify-content:center;align-items:center;color:#ccc;font:14px Arial}
+  #ui button{background:#FF6A13;color:#fff;border:0;border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer}
+  #ui input{width:260px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div id="scene">
+    <div id="orange" class="abs"></div>
+    <div id="rays" class="abs"></div>
+    <div id="city" class="abs">Актобе</div>
+    <div id="head" class="abs"><span>Барлық</span> <span>комболарға</span></div>
+    <div id="off" class="abs">−20%</div>
+
+    <!-- COLA -->
+    <svg id="cola" class="abs food" viewBox="0 0 260 470">
+      <defs>
+        <linearGradient id="cupG" x1="0" x2="1"><stop offset="0" stop-color="#B70F1B"/><stop offset=".25" stop-color="#E8202E"/><stop offset=".55" stop-color="#F23542"/><stop offset="1" stop-color="#A80C17"/></linearGradient>
+        <linearGradient id="lidG" x1="0" x2="1"><stop offset="0" stop-color="#d9d9d9"/><stop offset=".4" stop-color="#fafafa"/><stop offset="1" stop-color="#cfcfcf"/></linearGradient>
+      </defs>
+      <path d="M150 120 L168 26 L214 4" stroke="#E21E2C" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M150 120 L168 26" stroke="#fff" stroke-width="3" opacity=".35" fill="none"/>
+      <path d="M22 118 Q130 92 238 118 L238 132 Q130 112 22 132 Z" fill="url(#lidG)"/>
+      <ellipse cx="130" cy="112" rx="104" ry="18" fill="#f4f4f4"/>
+      <ellipse cx="130" cy="108" rx="70" ry="10" fill="#e6e6e6"/>
+      <path d="M28 132 Q130 112 232 132 L208 452 Q130 470 52 452 Z" fill="url(#cupG)"/>
+      <path d="M30 250 C 90 200, 150 300, 230 230 L226 290 C 160 350, 90 250, 34 310 Z" fill="#fff"/>
+      <text x="128" y="205" text-anchor="middle" font-family="'Brush Script MT','Segoe Script',cursive" font-style="italic" font-weight="700" font-size="50" fill="#fff" transform="rotate(-10 128 190)">Coca-Cola</text>
+      <path d="M58 140 L76 140 L86 448 L70 446 Z" fill="#fff" opacity=".22"/>
+      <g fill="#fff" opacity=".5"><circle cx="180" cy="370" r="5"/><circle cx="165" cy="400" r="3.5"/><circle cx="195" cy="410" r="4"/><circle cx="105" cy="385" r="3.5"/></g>
+    </svg>
+
+    <!-- FRIES (Sana Doner box) -->
+    <svg id="fries" class="abs food" viewBox="0 0 300 400">
+      <defs>
+        <linearGradient id="fryG" x1="0" x2="1"><stop offset="0" stop-color="#E8A433"/><stop offset=".5" stop-color="#FFD36A"/><stop offset="1" stop-color="#E39A2A"/></linearGradient>
+        <linearGradient id="boxG" x1="0" x2="1"><stop offset="0" stop-color="#E5520A"/><stop offset=".45" stop-color="#FF7A22"/><stop offset="1" stop-color="#D9480A"/></linearGradient>
+      </defs>
+      <g fill="url(#fryG)" stroke="#C98420" stroke-width="2">
+        <rect x="62" y="40" width="26" height="200" rx="5" transform="rotate(-20 75 240)"/>
+        <rect x="95" y="12" width="27" height="225" rx="5" transform="rotate(-9 108 237)"/>
+        <rect x="128" y="0" width="27" height="235" rx="5" transform="rotate(-1 141 235)"/>
+        <rect x="160" y="10" width="27" height="225" rx="5" transform="rotate(8 173 235)"/>
+        <rect x="190" y="30" width="26" height="210" rx="5" transform="rotate(17 203 240)"/>
+        <rect x="216" y="55" width="25" height="190" rx="5" transform="rotate(25 228 245)"/>
+        <rect x="112" y="35" width="25" height="205" rx="5" transform="rotate(-4 124 240)"/>
+        <rect x="176" y="45" width="25" height="195" rx="5" transform="rotate(4 188 240)"/>
+        <rect x="82" y="62" width="25" height="180" rx="5" transform="rotate(-14 94 242)"/>
+        <rect x="145" y="28" width="25" height="210" rx="5" transform="rotate(2 157 238)"/>
+      </g>
+      <path d="M26 160 Q90 196 150 176 Q210 196 274 160 L244 392 Q150 404 56 392 Z" fill="url(#boxG)"/>
+      <path d="M26 160 Q90 196 150 176 Q210 196 274 160 L270 186 Q210 222 150 202 Q90 222 30 186 Z" fill="#B83F05" opacity=".55"/>
+      <path d="M40 300 Q150 262 262 300 L256 338 Q150 300 46 338 Z" fill="#fff" opacity=".95"/>
+      <circle cx="150" cy="262" r="50" fill="#2B1A10" stroke="#fff" stroke-width="6"/>
+      <text x="150" y="257" text-anchor="middle" font-family="Rubik,Arial Black" font-weight="900" font-size="26" fill="#fff">SANA</text>
+      <text x="150" y="285" text-anchor="middle" font-family="Rubik,Arial Black" font-weight="900" font-size="22" fill="#FF6A13">DONER</text>
+      <path d="M60 190 L76 196 L84 388 L68 386 Z" fill="#fff" opacity=".15"/>
+    </svg>
+
+    <!-- DONER (upright wrap, kraft sleeve) -->
+    <svg id="doner" class="abs food" viewBox="0 0 300 640">
+      <defs>
+        <linearGradient id="lavG" x1="0" x2="1"><stop offset="0" stop-color="#CFA66A"/><stop offset=".35" stop-color="#F1DDB4"/><stop offset=".7" stop-color="#E6C995"/><stop offset="1" stop-color="#BE9257"/></linearGradient>
+        <linearGradient id="kraftG" x1="0" x2="1"><stop offset="0" stop-color="#C79F6B"/><stop offset=".4" stop-color="#E5C9A0"/><stop offset="1" stop-color="#B88D58"/></linearGradient>
+        <radialGradient id="meatG" cx=".4" cy=".35"><stop offset="0" stop-color="#A65A2C"/><stop offset=".7" stop-color="#6E3315"/><stop offset="1" stop-color="#4A200C"/></radialGradient>
+        <clipPath id="wrapClip"><path d="M22 96 Q150 70 278 96 L262 628 Q150 642 38 628 Z"/></clipPath>
+      </defs>
+      <!-- filling -->
+      <g>
+        <ellipse cx="150" cy="96" rx="124" ry="30" fill="#3A1A08"/>
+        <path d="M48 92 q14 -46 52 -40 q10 -30 44 -22 q26 -26 58 -4 q34 -6 46 30 q20 10 12 40 Z" fill="url(#meatG)"/>
+        <g fill="url(#meatG)">
+          <ellipse cx="88" cy="70" rx="30" ry="22" transform="rotate(-20 88 70)"/>
+          <ellipse cx="200" cy="62" rx="32" ry="22" transform="rotate(18 200 62)"/>
+          <ellipse cx="148" cy="48" rx="30" ry="24"/>
+        </g>
+        <g fill="#2E1206" opacity=".7"><ellipse cx="80" cy="64" rx="10" ry="4"/><ellipse cx="206" cy="54" rx="11" ry="4"/><ellipse cx="150" cy="40" rx="9" ry="3"/></g>
+        <path d="M112 78 q10 -14 22 0 z" fill="#D8342A"/><ellipse cx="236" cy="82" rx="14" ry="10" fill="#D8342A"/><ellipse cx="62" cy="88" rx="12" ry="8" fill="#E04A30"/>
+        <rect x="166" y="70" width="16" height="30" rx="6" fill="#B5B83A" transform="rotate(25 174 85)"/>
+        <rect x="98" y="40" width="14" height="28" rx="6" fill="#A7AE2F" transform="rotate(-30 105 54)"/>
+        <path d="M60 78 q10 -16 24 -8 q-4 12 -24 8z" fill="#4E8F2C"/><path d="M218 46 q14 -12 26 0 q-12 8 -26 0z" fill="#5FA036"/>
+        <path d="M128 70 q14 -6 26 2" stroke="#FFF3DA" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- lavash -->
+      <path d="M22 96 Q150 70 278 96 L262 628 Q150 642 38 628 Z" fill="url(#lavG)"/>
+      <g clip-path="url(#wrapClip)">
+        <g fill="#7A4A1E" opacity=".45">
+          <ellipse cx="80" cy="170" rx="20" ry="9"/><ellipse cx="190" cy="150" rx="14" ry="7"/><ellipse cx="140" cy="230" rx="26" ry="10"/>
+          <ellipse cx="230" cy="260" rx="16" ry="8"/><ellipse cx="70" cy="300" rx="18" ry="8"/><ellipse cx="170" cy="330" rx="22" ry="9"/>
+          <ellipse cx="110" cy="390" rx="16" ry="7"/><ellipse cx="225" cy="380" rx="14" ry="7"/>
+        </g>
+        <g fill="#3E2008" opacity=".55">
+          <circle cx="86" cy="172" r="5"/><circle cx="146" cy="232" r="6"/><circle cx="174" cy="332" r="5"/><circle cx="232" cy="262" r="4"/><circle cx="70" cy="302" r="4"/>
+        </g>
+        <path d="M22 96 Q150 70 278 96 L276 118 Q150 92 24 118 Z" fill="#F7E8C9"/>
+        <path d="M60 120 L82 120 L88 620 L66 620 Z" fill="#fff" opacity=".18"/>
+        <!-- kraft sleeve -->
+        <path d="M30 430 Q150 410 270 430 L270 640 L30 640 Z" fill="url(#kraftG)"/>
+        <path d="M30 430 Q150 410 270 430" stroke="#A57A45" stroke-width="3" fill="none"/>
+        <text x="150" y="512" text-anchor="middle" font-family="Rubik,Arial Black" font-weight="900" font-size="46" fill="#E3262E" letter-spacing="2">SANA</text>
+        <text x="150" y="560" text-anchor="middle" font-family="Rubik,Arial Black" font-weight="900" font-size="46" fill="#FF5E0E" letter-spacing="2">DONER</text>
+      </g>
+      <!-- orange sauce poured on top (animated) -->
+      <path id="sDrip" d="M58 106 Q 160 42 266 100 C 270 130, 262 170, 266 215" stroke="#FF8A1E" stroke-width="17" fill="none" stroke-linecap="round"/>
+      <path id="sPud" d="M100 70 q50 -26 104 -6 q22 14 -2 30 q-50 18 -100 0 q-22 -12 -2 -24z" fill="#FF8A1E"/>
+      <ellipse id="sShine" cx="140" cy="68" rx="20" ry="5" fill="#FFD0A0"/>
+    </svg>
+
+    <!-- SAUCE STREAM (stage coords) -->
+    <svg id="stream" class="abs" viewBox="0 0 1080 1920" style="left:0;top:0;width:1080px;height:1920px;pointer-events:none">
+      <path id="sPath" d="M600 470 C 585 505, 560 540, 548 600" stroke="#FF8A1E" stroke-width="14" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <!-- SAUCE CUP (orange sauce) -->
+    <svg id="sauce" class="abs food" viewBox="0 0 200 140">
+      <path d="M14 50 L186 50 L166 128 Q100 142 34 128 Z" fill="#FAFAFA"/>
+      <path d="M150 50 L186 50 L166 128 L140 132 Z" fill="#E4E4E4"/>
+      <ellipse cx="100" cy="50" rx="86" ry="24" fill="#fff"/>
+      <ellipse cx="100" cy="52" rx="74" ry="17" fill="#FF8A1E"/>
+      <ellipse cx="80" cy="48" rx="24" ry="6" fill="#FFC27A"/>
+    </svg>
+
+    <div id="pg">
+      <div id="pill" class="abs"></div>
+      <div class="dg" id="d0"><span>3</span></div><div class="dg" id="d1"><span>4</span></div>
+      <div class="dg" id="d2"><span>9</span></div><div class="dg" id="d3"><span>0</span></div>
+      <div class="dg" id="d4"><span>₸</span></div>
+    </div>
+    <div id="cta" class="abs"><span class="c">Можно <b>в кафе</b> и <b>доставкой</b></span></div>
+  </div>
+
+  <!-- LOGO -->
+  <svg id="logo" class="abs" viewBox="0 0 300 300">
+    <circle cx="150" cy="150" r="140" fill="#2B1A10" stroke="#FF6A13" stroke-width="16"/>
+    <circle cx="150" cy="150" r="118" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 10" opacity=".6"/>
+    <text x="150" y="122" text-anchor="middle" font-family="Rubik,Arial Black" font-weight="900" font-size="62" fill="#fff">SANA</text>
+    <rect x="95" y="138" width="110" height="34" rx="17" fill="#EBC58E" transform="rotate(-8 150 155)"/>
+    <ellipse cx="204" cy="147" rx="12" ry="17" fill="#7E3A1B" transform="rotate(-8 150 155)"/>
+    <text x="150" y="222" text-anchor="middle" font-family="Rubik,Arial Black" font-weight="900" font-size="50" fill="#FF6A13">DONER</text>
+  </svg>
+
+  <div id="balls"></div>
+</div></div>
+
+<div id="ui">
+  <button id="pp">⏸ Пауза</button><button id="rs">↺ Заново</button>
+  <input id="sc" type="range" min="0" max="10.9" step="0.01" value="0"><span id="tm">0.00 c</span>
+</div>
+
+<script>
+const DUR = 10.9;
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P = (t,a,d)=>clamp((t-a)/d);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const back = x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const outC = x=>1-Math.pow(1-x,3);
+const outQ = x=>1-Math.pow(1-x,5);   // soft landing, no overshoot
+const DT = -8, FR = -5, CR = 5;   // doner tilt + mirrored outward tilt of fries/cola                      // doner rests slightly tilted
+const inOut = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const inQ = x=>x*x;
+const set=(el,tf,op)=>{el.style.transform=tf; if(op!==undefined) el.style.opacity=op;};
+
+// fit stage
+function fit(){const s=Math.min(innerWidth/1080,(innerHeight-56)/1920);$('wrap').style.transform=`translateX(-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+// balls (hex packing)
+const COLORS=[['#FF6A13','#fff'],['#fff','#FF5E0E'],['#E3262E','#fff'],['#FFC531','#C64708'],['#FF6A13','#fff']];
+const balls=[];const D=168,cols=7,stepX=1080/cols,stepY=138,rows=Math.ceil(1920/stepY)+1;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(let r=0;r<rows;r++)for(let c=0;c<cols+1;c++){
+  const x=c*stepX+(r%2?stepX/2:0)-D/2+ (rnd()-.5)*14, y=r*stepY-D/2+(rnd()-.5)*10;
+  const [bg,fg]=COLORS[Math.floor(rnd()*COLORS.length)];
+  const el=document.createElement('div');el.className='ball';el.textContent='−20%';
+  el.style.background=bg;el.style.color=fg;el.style.left=x+'px';el.style.top=y+'px';
+  $('balls').appendChild(el);
+  const cx=x+D/2-540, cy=y+D/2-960, dist=Math.hypot(cx,cy)/1100;
+  balls.push({el,start:10.0+(rows-1-r)*0.045+rnd()*0.1,h:-y-D-rnd()*300,rot:(rnd()-.5)*90,ang:Math.atan2(cy,cx),dist,spin:(rnd()-.5)*240});
+}
+
+const words=[...$('head').children];
+// [id, start, index, digit start point (stage px), digit slot center x]
+// sauce: glides in from the left (S_ARR s), pours from above S_P0→S_P1, glides to REST (S_LEAVE s)
+const S_IN=3.7, S_ARR=1.1, S_P0=S_IN+S_ARR, S_P1=S_P0+1.2, S_LEAVE=1.0;
+const ABOVE={tilt:-100}, ARC={x0:365,x1:630,y:545,h:40}, REST={x:690,y:1240};
+let sauceNow={pouring:false};
+let donerBob=0;
+const PX=[207,397,552,707,872]; // price character centers: 3 4 9 0 ₸
+const food=[['doner',1.6,0,[510,1030],207],['fries',2.3,1,[295,790],397],['cola',3.0,2,[770,720],552],['sauce',3.7,3,[895,1150],707]];
+
+const SHIFT=0.6; // fast intro: everything after the logo starts 0.6 s earlier
+function render(t0){
+  const t=t0+SHIFT;
+  // LOGO intro (quick flash: pop 0–0.25 s, reveal 0.25–0.7 s)
+  const l1=back(P(t0,0,0.25)), mv=inOut(P(t0,0.3,0.45));
+  const ly=lerp(0,-840,mv), ls=lerp(1,0.42,mv)*l1, lr=lerp(-120,0,outC(P(t0,0,0.35)));
+  set($('logo'),`translate(${lerp(0,-110,mv)}px,${ly}px) scale(${ls}) rotate(${lr}deg)`);
+  // circle reveal
+  const rp=P(t0,0.25,0.45); const R=t0<0.25?0:lerp(140,2300,inOut(rp));
+  $('scene').style.clipPath=`circle(${R}px at 540px 960px)`;
+  set($('rays'),`rotate(${t*9}deg) scale(${lerp(.4,1,outC(P(t,0.9,1)))})`);
+  // COMBO letters
+  // top: logo slides left, city fades in, headline words rise, −20% stamps in
+  set($('city'),`translateX(${lerp(-40,0,outC(P(t,1.0,0.4)))}px)`,P(t,1.0,0.3));
+  words.forEach((s,i)=>{const p=P(t,1.05+i*0.12,0.45);
+    s.style.transform=`translateY(${lerp(80,0,back(p))}px)`; s.style.opacity=Math.min(1,p*3);});
+  const op=P(t,1.4,0.4);
+  set($('off'),`scale(${lerp(2.4,1,outC(op))*(1+Math.sin(t*4)*0.025*P(t,2,0.4))})`,Math.min(1,op*3));
+  // food fly-ins + idle bob
+  food.forEach(([id,st,i,[sx,sy],tx])=>{
+    const p=outQ(P(t,st,0.95)), el=$(id);
+    // gentle floating after landing: slow up/down drift + light sway, each dish out of phase
+    const ramp=inOut(P(t,st+0.6,0.6));
+    const bob=Math.sin(t*2.1+i*1.6)*16*ramp;
+    const SQ=` rotate(${Math.sin(t*1.6+i*2.1)*2.5*ramp}deg)`;
+    let tf='';
+    if(id==='doner') tf=`translate(${lerp(-1000,0,p)}px,${bob}px) rotate(${lerp(-30,DT,p)}deg)`+SQ;
+    if(id==='fries') tf=`translate(0,${lerp(-1300,0,p)+bob}px) rotate(${lerp(12,FR,p)}deg)`+SQ;
+    if(id==='cola')  tf=`translate(${lerp(900,0,p)}px,${bob}px) rotate(${lerp(15,CR,p)}deg)`+SQ;
+    if(id==='sauce'){ // arrives from the left, circles the doner pouring without stopping, then lands at its place
+      // slow glide in from the left -> hover above the doner, tilt and pour with a soft sway -> glide down to its place
+      // one pass left -> right along a crescent arc over the doner top, then straight down to its place
+      const e1=inOut(P(t,S_IN,S_ARR)), u=inOut(P(t,S_P0,S_P1-S_P0));
+      const tilt=inOut(P(t,S_P0-0.25,0.3))*(1-inOut(P(t,S_P1-0.15,0.3))), lv=inOut(P(t,S_P1,S_LEAVE));
+      const ax=lerp(ARC.x0,ARC.x1,u), ay=ARC.y-Math.sin(u*Math.PI)*ARC.h;      // crescent path
+      const X=lerp(t<S_P0?lerp(-240,ARC.x0,e1):ax, REST.x, lv);
+      const Y=lerp(t<S_P0?lerp(760,ARC.y,e1)-Math.sin(e1*Math.PI)*70:ay, REST.y, lv);
+      const R=tilt*ABOVE.tilt+(1-tilt)*lerp(-18,0,e1)*(1-lv);
+      const sb=Math.sin(t*2.1+i*1.6)*16*inOut(P(t,S_P1+S_LEAVE,0.8));
+      tf=`translate(${X-REST.x}px,${Y-REST.y+sb}px) rotate(${R}deg)`;
+      el.style.zIndex=3;
+      sauceNow={X,Y,R,pouring:tilt>0.55};
+    }
+    if(id==='doner') donerBob=bob;
+    set(el,tf,P(t,st,0.05));
+  });
+  // SAUCE STREAM: falls from the cup lip onto the doner while it circles
+  const sp=$('sPath'), s=sauceNow;
+  if(s.pouring){
+    const rr=s.R*Math.PI/180, lx=s.X+Math.sin(rr)*48, ly=s.Y-Math.cos(rr)*48+10;   // lip of the tilted cup
+    const su=inOut(P(t,S_P0,S_P1-S_P0)), ty=Math.max(ly+40, lerp(650,615,su)-Math.sin(su*Math.PI)*22+donerBob), w=Math.sin(t*20)*3;
+    sp.setAttribute('d',`M${lx} ${ly} C ${lx-6+w} ${ly+(ty-ly)*0.35}, ${lx+4-w} ${ly+(ty-ly)*0.7}, ${lx} ${ty}`);
+    sp.style.opacity=Math.min(P(t,S_P0-0.05,0.12), 1-P(t,S_P1-0.1,0.12));
+  } else sp.style.opacity=0;
+  // drizzle builds up on the filling + a soft drip down the lavash, synced with the circling
+  const dz=$('sDrip'), DL=dz.__L||(dz.__L=dz.getTotalLength());
+  dz.style.strokeDasharray=DL; dz.style.strokeDashoffset=lerp(DL,0,P(t,S_P0+0.1,S_P1-S_P0+0.7));
+  dz.style.opacity=P(t,S_P0+0.1,0.05);
+  const pud=0;
+  $('sPud').style.transform=`scale(${pud})`; $('sPud').style.transformOrigin='150px 72px'; $('sPud').style.opacity=pud>0?1:0;
+  $('sShine').style.opacity=pud;
+  // PRICE WAVE: pill and characters surf in from bottom-right to the left
+  const W0=7.0;
+  const pe=P(t,W0,0.7), pw=outC(pe);
+  set($('pill'),`translate(${lerp(1150,0,pw)}px,${lerp(260,0,pw)+Math.sin(pe*Math.PI*3)*50*(1-pe)}px) rotate(${Math.sin(pe*Math.PI*3)*6*(1-pe)}deg)`,pe>0?1:0);
+  PX.forEach((cx,i)=>{
+    const ce=P(t,W0+0.12+i*0.09,0.75), e=outC(ce);
+    const ripple=-Math.sin(Math.PI*P(t,W0+1.05+(4-i)*0.06,0.3))*34; // a second wave runs right-to-left
+    const x=lerp(1150,0,e)+cx-70, y=1365+lerp(320,0,e)+Math.sin(ce*Math.PI*3)*80*(1-ce)+ripple;
+    const d=$('d'+i);
+    d.style.transform=`translate(${x}px,${y}px) rotate(${Math.sin(ce*Math.PI*3)*18*(1-ce)}deg)`;
+    d.style.opacity=ce>0?1:0;
+  });
+  const pop=1+0.08*Math.sin(Math.PI*P(t,W0+0.95,0.3)), pulse=t>W0+1.6?1+Math.sin(t*6)*0.03:1;
+  $('pg').style.transform=`scale(${pop*pulse}) rotate(${-3*outC(P(t,W0+0.95,0.3))}deg)`;
+  // badge stamp + contents line + CTA
+  const cp=back(P(t,W0+1.2,0.45)), cpl=t>W0+1.7?1+Math.sin(t*7)*0.04:1;
+  set($('cta'),`translateY(${lerp(160,0,cp)}px) scale(${cpl})`,P(t,W0+1.2,0.15));
+  // under the balls: hide the poster so the burst reveals black -> loop restarts at the logo
+  $('logo').style.opacity=1-P(t,10.55,0.15);
+  // balls: fall, settle, burst
+  balls.forEach(b=>{
+    const f=P(t,b.start,0.42);
+    if(t<b.start){b.el.style.display='none';return;}
+    b.el.style.display='flex';
+    let y=lerp(b.h,0,inQ(f)); if(f>=1){const s=P(t,b.start+0.42,0.18);y=-Math.sin(s*Math.PI)*22;}
+    b.el.style.transform=`translateY(${y}px) rotate(${b.rot*(1-f)}deg)`;
+  });
+}
+
+let t0=performance.now(), paused=false, cur=0;
+function loop(now){ if(!paused){cur=((now-t0)/1000)%DUR;} render(cur); $('sc').value=cur; $('tm').textContent=cur.toFixed(2)+' c'; requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+$('pp').onclick=()=>{paused=!paused; if(!paused) t0=performance.now()-cur*1000; $('pp').textContent=paused?'▶ Играть':'⏸ Пауза';};
+$('rs').onclick=()=>{t0=performance.now();cur=0;};
+$('sc').oninput=e=>{paused=true;cur=+e.target.value;$('pp').textContent='▶ Играть';};
+window.seek=t=>{paused=true;cur=t;render(t);};
+</script>
+</body>
+</html>
