@@ -14,6 +14,17 @@
 
 ---
 
+## Учебный планер
+
+Планер для учёбы: книги и ссылки, задачи на неделю, навыки, цели, заметки и расписание уроков 10 «С».
+
+**Открыть на своём компьютере:** `file:///C:/Users/lubim/OneDrive/Desktop/Projects/Zhumisko%20koroche/uchebny-planer/index.html`
+
+- Код: [uchebny-planer/index.html](uchebny-planer/index.html), один файл, без библиотек. Подробности: [uchebny-planer/README.md](uchebny-planer/README.md).
+- Записи хранятся только в браузере и в репозиторий не попадают.
+
+---
+
 ## Sana Doner — COMBO −20%
 
 Рекламный ролик для Reels и сторис (1080×1920, 9:16), сделанный кодом: HTML, CSS и JavaScript, без монтажной программы.
