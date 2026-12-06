@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="5"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.10 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+
+  <rect width="1080" height="1350" fill="#ECE9E2"/>
+
+  <text x="80" y="120" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="6" fill="#0E2A5C">АКТОБЕ СТРОЙ КОМБИНАТ</text>
+  <text x="1000" y="120" text-anchor="end" font-family="'Segoe UI', Arial, sans-serif" font-weight="600" font-size="30" fill="#8C877E">06 / 07</text>
+
+  <g font-family="'Arial Black', 'Segoe UI Black', sans-serif" font-weight="900" fill="#0E2A5C" letter-spacing="-2">
+    <text x="76" y="290" font-size="96">Как заказать</text>
+    <text x="76" y="395" font-size="96">бетон</text>
+  </g>
+  <rect x="80" y="440" width="160" height="18" fill="#F28C28"/>
+
+  <!-- timeline -->
+  <rect x="137" y="580" width="6" height="540" fill="#C9C4BA"/>
+
+  <g font-family="'Segoe UI', Arial, sans-serif">
+    <g transform="translate(0,580)">
+      <circle cx="140" cy="0" r="46" fill="#0E2A5C"/>
+      <text x="140" y="14" text-anchor="middle" font-weight="800" font-size="38" fill="#F28C28">1</text>
+      <text x="230" y="-6" font-weight="700" font-size="44" fill="#0E2A5C">Напишите в WhatsApp</text>
+      <text x="230" y="46" font-size="34" fill="#5A5F69">+7 701 454 25 32</text>
+    </g>
+    <g transform="translate(0,760)">
+      <circle cx="140" cy="0" r="46" fill="#0E2A5C"/>
+      <text x="140" y="14" text-anchor="middle" font-weight="800" font-size="38" fill="#F28C28">2</text>
+      <text x="230" y="-6" font-weight="700" font-size="44" fill="#0E2A5C">Назовите марку и объём</text>
+      <text x="230" y="46" font-size="34" fill="#5A5F69">Не знаете марку — подскажем</text>
+    </g>
+    <g transform="translate(0,940)">
+      <circle cx="140" cy="0" r="46" fill="#0E2A5C"/>
+      <text x="140" y="14" text-anchor="middle" font-weight="800" font-size="38" fill="#F28C28">3</text>
+      <text x="230" y="-6" font-weight="700" font-size="44" fill="#0E2A5C">Получите расчёт</text>
+      <text x="230" y="46" font-size="34" fill="#5A5F69">Цена с доставкой, без посредников</text>
+    </g>
+    <g transform="translate(0,1120)">
+      <circle cx="140" cy="0" r="46" fill="#F28C28"/>
+      <text x="140" y="14" text-anchor="middle" font-weight="800" font-size="38" fill="#0E2A5C">4</text>
+      <text x="230" y="-6" font-weight="700" font-size="44" fill="#0E2A5C">Миксер на объекте</text>
+      <text x="230" y="46" font-size="34" fill="#5A5F69">В согласованное время</text>
+    </g>
+  </g>
+
+  <rect width="1080" height="1350" fill="#000" filter="url(#grain)"/>
+</svg>

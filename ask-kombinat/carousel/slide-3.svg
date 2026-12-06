@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="5"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.10 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="concrete" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="4" seed="11" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 0.25  0 0 0 0 0.24  0 0 0 0 0.22  0 0 0 0.55 0" result="mottle"/>
+      <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="1" seed="4" result="p"/>
+      <feColorMatrix in="p" values="0 0 0 0 0.15  0 0 0 0 0.14  0 0 0 0 0.13  0 0 0 9 -7.6" result="pores"/>
+      <feMerge result="tex"><feMergeNode in="mottle"/><feMergeNode in="pores"/></feMerge>
+      <feComposite in="tex" in2="SourceGraphic" operator="in" result="texIn"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="texIn"/></feMerge>
+    </filter>
+    <radialGradient id="hole" cx="0.42" cy="0.38" r="0.65">
+      <stop offset="0" stop-color="#1E1D1B"/><stop offset="0.7" stop-color="#34322E"/><stop offset="1" stop-color="#6E695F"/>
+    </radialGradient>
+    <linearGradient id="slabShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B9B3A7"/><stop offset="1" stop-color="#9A9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="#ECE9E2"/>
+  <text x="80" y="120" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="6" fill="#0E2A5C">АКТОБЕ СТРОЙ КОМБИНАТ</text>
+  <text x="1000" y="120" text-anchor="end" font-family="'Segoe UI', Arial, sans-serif" font-weight="600" font-size="30" fill="#8C877E">03 / 07</text>  <text x="76" y="270" font-family="'Arial Black', 'Segoe UI Black', sans-serif" font-weight="900" font-size="96" letter-spacing="-2" fill="#0E2A5C">Как мы</text>
+  <text x="76" y="374" font-family="'Arial Black', 'Segoe UI Black', sans-serif" font-weight="900" font-size="96" letter-spacing="-2" fill="#0E2A5C">устроены</text>
+  <rect x="80" y="412" width="160" height="18" fill="#F28C28"/>
+  <rect x="80" y="500" width="440" height="150" rx="14" fill="#F6F4EF" stroke="#0E2A5C" stroke-width="4"/>
+  <text x="116" y="566" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="40" fill="#0E2A5C">Цех ЖБИ</text>
+  <text x="116" y="614" font-family="'Segoe UI', Arial, sans-serif" font-size="30" fill="#77726A">плиты, ФБС, перемычки</text>  <rect x="560" y="500" width="440" height="150" rx="14" fill="#F6F4EF" stroke="#0E2A5C" stroke-width="4"/>
+  <text x="596" y="566" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="40" fill="#0E2A5C">Бетонный узел</text>
+  <text x="596" y="614" font-family="'Segoe UI', Arial, sans-serif" font-size="30" fill="#77726A">товарный бетон</text>  <g stroke="#0E2A5C" stroke-width="4" fill="none">
+    <path d="M300 650 V700 H540 V740"/><path d="M780 650 V700 H540"/>
+    <path d="M540 890 V940"/>
+  </g>
+  <g fill="#0E2A5C"><path d="M526 728 L540 748 L554 728 Z"/><path d="M526 928 L540 948 L554 928 Z"/></g>  <rect x="240" y="750" width="600" height="150" rx="14" fill="#F6F4EF" stroke="#0E2A5C" stroke-width="4"/>
+  <text x="276" y="816" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="40" fill="#0E2A5C">Контроль качества</text>
+  <text x="276" y="864" font-family="'Segoe UI', Arial, sans-serif" font-size="30" fill="#77726A">на каждом этапе</text>  <rect x="240" y="950" width="600" height="150" rx="14" fill="#F6F4EF" stroke="#F28C28" stroke-width="4"/>
+  <text x="276" y="1016" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="40" fill="#0E2A5C">Доставка на объект</text>
+  <text x="276" y="1064" font-family="'Segoe UI', Arial, sans-serif" font-size="30" fill="#77726A">Актобе и весь Казахстан</text>  <text x="80" y="1220" font-family="'Segoe UI', Arial, sans-serif" font-size="34" fill="#3A3F4A">Один завод — от сырья до вашей стройки.</text>
+  <rect width="1080" height="1350" fill="#000" filter="url(#grain)"/>
+</svg>

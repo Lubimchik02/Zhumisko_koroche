@@ -37,6 +37,18 @@
 
 ---
 
+## АСК Комбинат — Instagram
+
+Аудит Instagram завода ЖБИ и бетона в Актобе, новая аватарка (3 варианта) и карусель из 7 слайдов «Как мы устроены и как заказать» с Reels-версией.
+
+![Карусель АСК Комбинат](ask-kombinat/carousel/overview.png)
+
+- Всё описание, ошибки профиля и структура слайдов: [ask-kombinat/README.md](ask-kombinat/README.md).
+- Слайды: [ask-kombinat/carousel/](ask-kombinat/carousel/), аватарки: [ask-kombinat/avatar/](ask-kombinat/avatar/).
+- Видео для Reels: [ask-kombinat/carousel/reel.mp4](ask-kombinat/carousel/reel.mp4).
+
+---
+
 ## AKTOBE DENT: ролик «Серёга и больной зуб»
 
 Рекламный мультфильм для стоматологии AKTOBE DENT clinic (@aktobe_dent): охранник Серёга приходит с зубной болью, врач находит кариес, а ролик объясняет причины, профилактику и чего не делать. В конце зовёт на осмотр. Сделан кодом в Remotion, звук тоже синтезирован кодом.

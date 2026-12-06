@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <!-- Variant C: "АСК" monogram cut into stacked block courses -->
+  <defs>
+    <mask id="courses">
+      <rect width="1080" height="1080" fill="#fff"/>
+      <g fill="#000">
+        <rect x="0" y="586" width="1080" height="16"/>
+      </g>
+    </mask>
+  </defs>
+
+  <rect width="1080" height="1080" fill="#0E2A5C"/>
+
+  <text x="540" y="652" text-anchor="middle"
+        font-family="'Arial Black', 'Segoe UI Black', Impact, sans-serif"
+        font-weight="900" font-size="300" letter-spacing="-6"
+        fill="#FFFFFF" mask="url(#courses)">АСК</text>
+
+  <!-- foundation slab under the monogram -->
+  <rect x="300" y="694" width="480" height="40" fill="#F28C28"/>
+  <!-- small descriptor, decorative only at large sizes -->
+  <text x="540" y="380" text-anchor="middle"
+        font-family="'Segoe UI', Arial, sans-serif" font-weight="700"
+        font-size="44" letter-spacing="14" fill="#8FA9D6">ЖБИ · БЕТОН</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="5"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.10 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="concrete" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="4" seed="11" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 0.25  0 0 0 0 0.24  0 0 0 0 0.22  0 0 0 0.55 0" result="mottle"/>
+      <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="1" seed="4" result="p"/>
+      <feColorMatrix in="p" values="0 0 0 0 0.15  0 0 0 0 0.14  0 0 0 0 0.13  0 0 0 9 -7.6" result="pores"/>
+      <feMerge result="tex"><feMergeNode in="mottle"/><feMergeNode in="pores"/></feMerge>
+      <feComposite in="tex" in2="SourceGraphic" operator="in" result="texIn"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="texIn"/></feMerge>
+    </filter>
+    <radialGradient id="hole" cx="0.42" cy="0.38" r="0.65">
+      <stop offset="0" stop-color="#1E1D1B"/><stop offset="0.7" stop-color="#34322E"/><stop offset="1" stop-color="#6E695F"/>
+    </radialGradient>
+    <linearGradient id="slabShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B9B3A7"/><stop offset="1" stop-color="#9A9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="#ECE9E2"/>
+  <text x="80" y="120" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="6" fill="#0E2A5C">АКТОБЕ СТРОЙ КОМБИНАТ</text>
+  <text x="1000" y="120" text-anchor="end" font-family="'Segoe UI', Arial, sans-serif" font-weight="600" font-size="30" fill="#8C877E">05 / 07</text>  <text x="76" y="270" font-family="'Arial Black', 'Segoe UI Black', sans-serif" font-weight="900" font-size="96" letter-spacing="-2" fill="#0E2A5C">Почему</text>
+  <text x="76" y="374" font-family="'Arial Black', 'Segoe UI Black', sans-serif" font-weight="900" font-size="96" letter-spacing="-2" fill="#0E2A5C">выбирают нас</text>
+  <rect x="80" y="412" width="160" height="18" fill="#F28C28"/>
+  <line x1="80" y1="510" x2="1000" y2="510" stroke="#CFCAC0" stroke-width="2"/>
+  <text x="80" y="590" font-family="'Arial Black', 'Segoe UI Black', sans-serif" font-weight="900" font-size="44" fill="#F28C28">01</text>
+  <text x="200" y="580" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="44" fill="#0E2A5C">Всё в одном месте</text>
+  <text x="200" y="632" font-family="'Segoe UI', Arial, sans-serif" font-size="34" fill="#77726A">Фундамент, стены, перекрытия — у нас</text>  <line x1="80" y1="690" x2="1000" y2="690" stroke="#CFCAC0" stroke-width="2"/>
+  <text x="80" y="770" font-family="'Arial Black', 'Segoe UI Black', sans-serif" font-weight="900" font-size="44" fill="#F28C28">02</text>
+  <text x="200" y="760" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="44" fill="#0E2A5C">Цена завода</text>
+  <text x="200" y="812" font-family="'Segoe UI', Arial, sans-serif" font-size="34" fill="#77726A">Продаём напрямую, без перекупщиков</text>  <line x1="80" y1="870" x2="1000" y2="870" stroke="#CFCAC0" stroke-width="2"/>
+  <text x="80" y="950" font-family="'Arial Black', 'Segoe UI Black', sans-serif" font-weight="900" font-size="44" fill="#F28C28">03</text>
+  <text x="200" y="940" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="44" fill="#0E2A5C">Контроль качества</text>
+  <text x="200" y="992" font-family="'Segoe UI', Arial, sans-serif" font-size="34" fill="#77726A">На каждом этапе производства</text>  <line x1="80" y1="1050" x2="1000" y2="1050" stroke="#CFCAC0" stroke-width="2"/>
+  <text x="80" y="1130" font-family="'Arial Black', 'Segoe UI Black', sans-serif" font-weight="900" font-size="44" fill="#F28C28">04</text>
+  <text x="200" y="1120" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="44" fill="#0E2A5C">15+ лет опыта</text>
+  <text x="200" y="1172" font-family="'Segoe UI', Arial, sans-serif" font-size="34" fill="#77726A">Знаем стройку Актобе изнутри</text>  <rect width="1080" height="1350" fill="#000" filter="url(#grain)"/>
+</svg>

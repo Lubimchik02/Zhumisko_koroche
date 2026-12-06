@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="5"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.10 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="concrete" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="4" seed="11" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 0.25  0 0 0 0 0.24  0 0 0 0 0.22  0 0 0 0.55 0" result="mottle"/>
+      <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="1" seed="4" result="p"/>
+      <feColorMatrix in="p" values="0 0 0 0 0.15  0 0 0 0 0.14  0 0 0 0 0.13  0 0 0 9 -7.6" result="pores"/>
+      <feMerge result="tex"><feMergeNode in="mottle"/><feMergeNode in="pores"/></feMerge>
+      <feComposite in="tex" in2="SourceGraphic" operator="in" result="texIn"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="texIn"/></feMerge>
+    </filter>
+    <radialGradient id="hole" cx="0.42" cy="0.38" r="0.65">
+      <stop offset="0" stop-color="#1E1D1B"/><stop offset="0.7" stop-color="#34322E"/><stop offset="1" stop-color="#6E695F"/>
+    </radialGradient>
+    <linearGradient id="slabShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B9B3A7"/><stop offset="1" stop-color="#9A9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="#ECE9E2"/>
+  <text x="80" y="120" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="6" fill="#0E2A5C">АКТОБЕ СТРОЙ КОМБИНАТ</text>
+  <text x="1000" y="120" text-anchor="end" font-family="'Segoe UI', Arial, sans-serif" font-weight="600" font-size="30" fill="#8C877E">07 / 07</text>  <text x="76" y="270" font-family="'Arial Black', 'Segoe UI Black', sans-serif" font-weight="900" font-size="96" letter-spacing="-2" fill="#0E2A5C">Посчитаем</text>
+  <text x="76" y="374" font-family="'Arial Black', 'Segoe UI Black', sans-serif" font-weight="900" font-size="96" letter-spacing="-2" fill="#0E2A5C">ваш объект</text>
+  <rect x="80" y="412" width="160" height="18" fill="#F28C28"/>
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="38" fill="#3A3F4A">
+    <text x="80" y="560">Напишите размеры или проект —</text>
+    <text x="80" y="612">подберём марку бетона и ЖБИ</text>
+    <text x="80" y="664">и рассчитаем цену с доставкой.</text>
+  </g>
+  <rect x="80" y="730" width="640" height="120" rx="60" fill="#0E2A5C"/>
+  <text x="400" y="806" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="44" fill="#FFFFFF">+7 701 454 25 32</text>
+  <text x="80" y="920" font-family="'Segoe UI', Arial, sans-serif" font-size="32" fill="#77726A">WhatsApp · Директ · ул. Есет батыра, 5</text>
+  <text x="80" y="1010" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="32" fill="#0E2A5C">Сохраните пост — пригодится на стройке</text>
+  <rect x="152" y="1132" width="1000" height="300" fill="#000" opacity="0.18"/>
+  <rect x="140" y="1120" width="1000" height="300" fill="url(#slabShade)" filter="url(#concrete)"/>
+  <rect x="140" y="1120" width="1000" height="6" fill="#D6D1C6"/>
+  <g fill="url(#hole)">
+    <circle cx="250" cy="1240" r="62"/><circle cx="420" cy="1240" r="62"/>
+    <circle cx="590" cy="1240" r="62"/><circle cx="760" cy="1240" r="62"/><circle cx="930" cy="1240" r="62"/>
+  </g>  <rect width="1080" height="1350" fill="#000" filter="url(#grain)"/>
+</svg>
